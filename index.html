@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Dinner, decided by what nobody wants. Join the waiting list."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-53eyU9uvVPRXa46ZPqNNaEL2RuiI2YQTUkE0TkSnErY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hSNnD721uKgjQD34MmWpmuj8biABZXZeQr0IfhTXVfI='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -196,12 +196,13 @@ for (const form of forms) {
         const box = document.createElement('div'), b = document.createElement('b'), t = document.createElement('span');
         box.className = 'done'; box.tabIndex = -1; b.textContent = "You're on the list"; t.textContent = SUPABASE_URL ? `We'll email ${email} when it's ready.` : "This is a preview, so your email wasn't saved.";
         const share = document.createElement('button'), note = document.createElement('p'); share.type = 'button'; share.textContent = 'Send it to your friends'; note.className = 'copied'; note.setAttribute('role', 'status');
+        const tell = t => { note.textContent = t; note.scrollIntoView({ block: 'nearest' }); };
         share.onclick = async () => {
           const link = 'https://anythingbut.live/', text = 'Where are we eating? Anything but sushi.';
           try {
             if (navigator.share) return await navigator.share({ title: 'Anything But', text, url: link });
-            await navigator.clipboard.writeText(link); note.textContent = 'Link copied. Paste it in the group chat.';
-          } catch (e) { if (e.name !== 'AbortError') note.textContent = 'Send them this: anythingbut.live'; }
+            await navigator.clipboard.writeText(link); tell('Link copied. Paste it in the group chat.'); share.textContent = 'Link copied'; setTimeout(() => { share.textContent = 'Send it to your friends'; }, 3000);
+          } catch (e) { if (e.name !== 'AbortError') tell('Send them this: https://anythingbut.live'); }
         };
         box.append(b, t, share, note); return box;
       }, mine = panel();
