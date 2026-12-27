@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anything But</title>
+<meta name="claude:search" content="Landing page for Anything But, an iPhone app that helps friends decide where to eat by ruling out what nobody wants. Visitors can try swiping cuisines away on a stack of cards and join a waiting list with their email. Bold red, cream and pink with a rounded font.">
+<meta name="description" content="Decide where to eat by ruling out what nobody wants. Join the waiting list for the iPhone app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#E5000F">
+<meta property="og:title" content="Anything But"><meta property="og:description" content="Dinner, decided by what nobody wants. Join the waiting list."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jl+oElI+bGxgMpvPqM/0CMR3fUbGHFnkNJgjj7VVvz4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
+:root{color-scheme:light;--red:#E5000F;--deep:#B0000B;--cream:#FFFBEF;--pink:#FFC4C6;--ink:#4B0A13;--shop:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 18px/1.5 Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2{line-height:1.04;font-weight:700;text-wrap:balance}h2{font-size:clamp(36px,5.4vw,64px)}
+.w{max-width:1160px;margin:auto;padding-inline:24px}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:var(--cream)}
+nav{display:flex;align-items:center;gap:12px;padding-block:18px;font-weight:700;font-size:22px}.logo{width:46px;height:46px;border-radius:11px;box-shadow:0 0 0 2px var(--cream)}
+nav a{margin-left:auto;background:var(--cream);color:var(--deep);text-decoration:none;font-size:17px;font-weight:600;padding:10px 20px;border-radius:24px}
+.hero{display:grid;gap:40px;padding-block:20px 72px;align-items:center}
+h1{font-size:clamp(58px,17.2vw,132px);line-height:1.02;letter-spacing:-.01em}
+h1 small{display:block;font-size:.5em;line-height:1.25}
+h1 s{text-decoration:none;position:relative;display:table}
+h1 s::after,.x::after{content:"";position:absolute;left:-.1em;right:-.1em;top:52%;height:.13em;border-radius:1em;background:var(--pink);transform:rotate(-3deg) scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+h1 s.gone::after{transform:rotate(-3deg)}h1 s.kept{color:var(--pink)}#words.roll{animation:roll .35s ease-out}@keyframes roll{from{transform:translateY(1.02em)}}#words{display:block}
+.sub{font-size:clamp(19px,2vw,23px);margin-top:22px;max-width:27em}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:500px}
+form input[type=email]{flex:1 1 220px;height:58px;border:0;border-radius:29px;padding:0 24px;background:var(--cream);color:var(--ink)}
+form input::placeholder{color:#8F4A53}
+form button{height:58px;border:0;border-radius:29px;padding:0 28px;background:var(--ink);color:var(--cream);font-weight:600;flex:1 0 auto}
+form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
+.msg{flex-basis:100%;font-size:16px}
+.err{order:-1;flex-basis:100%;background:var(--cream);color:var(--deep);border-radius:20px;padding:12px 22px;font-size:17px;font-weight:600}.err:empty{display:none}
+.done{background:var(--cream);color:var(--ink);border-radius:32px;padding:22px 28px;margin-top:26px;max-width:500px;text-align:left;outline-offset:3px}.done b{display:block;font-size:30px;line-height:1.15;color:var(--red)}.done span{overflow-wrap:anywhere}.join .done{margin-inline:auto}
+.game{justify-self:center;width:min(100%,390px)}
+.stack{position:relative;height:470px;touch-action:pan-y}
+.card{position:absolute;inset:0 18px 12px;border-radius:44px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.back{background:var(--pink);transform:rotate(7deg) translate(12px,4px)}
+.front{background:var(--cream);color:var(--ink);cursor:grab;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.front.drag{transition:none;cursor:grabbing}.front.out{transition:transform .28s ease-in}
+.pic{flex:1;display:grid;place-items:center;background:var(--pink);margin:14px 14px 0;border-radius:32px;font-size:96px;line-height:1}
+.info{padding:12px 24px 20px}.info b{display:block;font-size:36px;font-weight:700;line-height:1.1;color:var(--red)}
+.shops{margin-top:6px;font-family:var(--shop);display:grid}
+.shops>*{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border:0;border-top:1px solid #F1DCD2;background:none;color:var(--ink);font:700 16px/1.3 var(--shop);text-align:left;width:100%}
+.shops small{font-size:14px;font-weight:500;white-space:nowrap}.shops button{padding:11px 0}.shops button:hover{color:var(--red)}
+.stamp{position:absolute;top:44px;font-size:32px;font-weight:700;line-height:1;padding:12px 18px;border-radius:20px;background:var(--red);color:var(--cream);opacity:0}
+.stamp.l{right:30px;transform:rotate(9deg)}.stamp.r{left:30px;transform:rotate(-9deg);background:var(--cream);color:var(--red)}
+.row{display:flex;justify-content:center;gap:26px;margin-top:14px;min-height:76px}
+.row button{width:76px;height:76px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--cream);transition:transform .15s}.row button:active{transform:scale(.9)}
+.row #no{background:var(--ink)}.row button.wide{width:auto;height:58px;padding:0 30px;border-radius:29px;font-weight:600;color:var(--deep);align-self:center}
+.row svg{width:34px;height:34px}
+.sample{font-size:16px;text-align:center;margin-top:12px;min-height:1.5em}.tiny{font-size:14px;text-align:center}
+@media(min-width:940px){.hero{grid-template-columns:1.25fr .75fr;padding-block:16px 88px}h1{font-size:clamp(56px,min(9.4vw,9.9vh),124px)}.sub{margin-top:16px}form,.done{margin-top:18px}}
+@media(max-width:939px){h1{font-size:clamp(54px,16vw,120px)}.hero{gap:28px;padding-block:8px 64px}nav{padding-block:14px}}
+.strikes{display:none;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:18px;font-weight:600;margin-bottom:12px;min-height:27px}.strikes s{text-decoration:none;position:relative}.strikes s::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;border-radius:3px;background:var(--pink);transform:rotate(-3deg)}@media(max-width:939px){.strikes{display:flex}}
+.vote .shops button{background:var(--pink);border:0;border-radius:22px;padding:11px 18px;margin-top:6px;align-items:center}.vote .shops button:hover{background:#FFB0B3;color:var(--ink)}.vote .shops button::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--red);order:3}.vote .shops small{margin-left:auto}.vote .info{padding-inline:16px}.vote .shops button{min-height:44px}.vote .pic{min-height:70px}.vote .info>b{padding-inline:8px}
+.row .main{background:var(--ink)!important;color:var(--cream)!important}
+@media(max-width:400px){nav{font-size:19px;white-space:nowrap}nav a{font-size:15px;padding:9px 14px}.logo{width:40px;height:40px}.shops>*{flex-wrap:wrap;column-gap:10px;row-gap:0}.vote .shops button{padding:8px 16px}.vote .shops button::after{display:none}.row{gap:12px}.row button.wide{padding:0 20px}}
+</style>
+<header id="top">
+  <div class="w">
+    <nav><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" class="logo" aria-hidden="true"><rect width="1000" height="1000" fill="#EE0010"/><path fill-rule="evenodd" fill="#C4000D" d="M836.4 262.8 L545.2 162.6 L539.8 160.9 L534.3 159.6 L526.0 158.3 L520.4 157.9 L514.8 157.9 L506.3 158.6 L500.8 159.5 L495.3 160.7 L489.9 162.3 L484.6 164.3 L477.0 167.9 L472.1 170.7 L467.4 173.8 L462.9 177.2 L458.7 180.9 L454.7 184.8 L451.0 189.0 L445.9 195.8 L442.9 200.6 L440.2 205.5 L436.8 213.2 L280.3 667.8 L278.6 673.2 L277.3 678.7 L276.4 684.2 L275.8 689.8 L275.6 695.5 L276.0 703.9 L276.7 709.5 L277.7 715.0 L279.2 720.4 L281.0 725.8 L283.1 731.0 L285.6 736.1 L288.4 740.9 L291.5 745.6 L294.9 750.1 L298.6 754.4 L304.6 760.3 L308.9 763.8 L313.5 767.1 L318.3 770.1 L323.2 772.8 L330.9 776.2 L624.8 877.4 L632.9 879.8 L641.2 881.3 L646.8 881.9 L652.4 882.1 L658.0 882.0 L663.7 881.4 L669.2 880.5 L674.7 879.3 L680.1 877.7 L685.4 875.7 L693.0 872.1 L697.9 869.3 L702.6 866.2 L707.1 862.8 L711.3 859.1 L715.3 855.2 L719.0 851.0 L724.1 844.2 L727.1 839.4 L729.8 834.5 L733.2 826.8 L889.7 372.2 L891.4 366.8 L892.7 361.3 L894.0 353.0 L894.4 347.3 L894.3 338.9 L893.3 330.5 L892.3 325.0 L890.0 316.9 L886.9 309.0 L883.1 301.5 L878.5 294.4 L873.3 287.7 L869.5 283.6 L863.3 277.9 L858.8 274.5 L851.7 269.9 L844.3 266.0Z"/><path fill-rule="evenodd" fill="#FFC4C6" d="M717.1 197.9 L410.8 165.7 L405.2 165.3 L399.6 165.2 L394.0 165.6 L388.4 166.3 L382.8 167.3 L377.4 168.8 L369.4 171.5 L364.3 173.8 L359.3 176.5 L354.5 179.4 L349.9 182.6 L343.4 188.1 L339.4 192.0 L335.7 196.2 L330.6 203.0 L326.2 210.2 L323.7 215.2 L321.5 220.4 L319.7 225.7 L318.2 231.1 L316.6 239.4 L266.3 717.6 L265.9 723.2 L265.9 728.8 L266.2 734.5 L266.9 740.0 L268.0 745.6 L269.4 751.0 L271.2 756.4 L274.5 764.1 L277.1 769.1 L280.0 773.9 L283.3 778.5 L286.8 782.9 L290.7 787.0 L294.7 790.9 L299.1 794.5 L303.6 797.8 L310.8 802.2 L315.9 804.7 L321.0 806.9 L326.4 808.7 L331.8 810.2 L340.1 811.8 L649.2 844.3 L657.6 844.8 L663.2 844.6 L668.8 844.1 L674.4 843.2 L679.9 842.0 L687.9 839.5 L693.2 837.4 L698.2 834.9 L703.1 832.1 L707.8 829.0 L712.3 825.6 L716.6 821.9 L720.6 818.0 L724.3 813.8 L729.4 807.0 L733.8 799.8 L736.3 794.8 L738.5 789.6 L740.3 784.3 L741.8 778.9 L743.4 770.6 L793.7 292.4 L794.1 286.8 L794.1 281.2 L793.5 272.7 L792.0 264.4 L789.8 256.3 L787.8 251.0 L785.5 245.9 L781.5 238.5 L776.7 231.5 L771.3 225.0 L765.3 219.1 L758.7 213.8 L751.6 209.2 L746.7 206.5 L741.6 204.2 L733.6 201.3 L725.5 199.2Z"/><path fill-rule="evenodd" fill="#FFFBEF" d="M540.2 148.2 L236.9 201.7 L231.4 202.8 L226.0 204.4 L220.7 206.2 L215.5 208.4 L210.5 211.0 L205.6 213.8 L198.7 218.7 L194.4 222.3 L190.4 226.2 L186.6 230.4 L183.0 234.8 L178.3 241.8 L175.6 246.7 L173.1 251.7 L170.1 259.6 L168.5 265.0 L167.3 270.5 L166.2 278.9 L165.8 287.3 L166.1 292.9 L166.7 298.5 L250.1 772.0 L251.3 777.6 L252.8 783.0 L254.7 788.3 L256.9 793.5 L259.4 798.5 L263.9 805.7 L267.2 810.2 L270.8 814.5 L274.7 818.6 L278.8 822.4 L283.2 825.9 L287.8 829.1 L292.7 832.1 L297.6 834.7 L302.8 836.9 L308.1 838.8 L316.2 841.1 L321.8 842.1 L327.3 842.8 L335.8 843.1 L341.4 842.9 L347.0 842.2 L653.1 788.3 L661.3 786.4 L669.3 783.8 L674.5 781.6 L679.5 779.0 L684.4 776.2 L689.0 773.0 L693.4 769.5 L697.6 765.8 L701.6 761.7 L705.2 757.5 L708.6 753.0 L711.7 748.2 L714.4 743.3 L716.9 738.3 L719.9 730.4 L721.5 725.0 L722.7 719.5 L723.8 711.1 L724.1 705.5 L724.1 699.9 L723.3 691.5 L639.9 218.0 L638.7 212.4 L637.2 207.0 L634.2 199.1 L630.6 191.5 L627.7 186.7 L622.8 179.8 L617.3 173.4 L611.2 167.6 L604.5 162.4 L599.8 159.4 L592.4 155.3 L584.6 152.1 L576.5 149.6 L571.0 148.4 L565.5 147.5 L557.0 146.9 L548.6 147.1Z"/><path fill-rule="evenodd" fill="#EE0010" d="M368.8 421.6 L370.4 429.1 L372.3 436.4 L375.1 444.9 L377.9 451.8 L381.6 459.7 L385.1 466.2 L388.8 472.2 L393.7 479.0 L398.1 484.5 L402.7 489.5 L407.5 494.1 L412.4 498.3 L416.3 501.2 L421.3 504.6 L426.9 507.8 L435.2 511.9 L438.7 514.2 L441.4 516.4 L444.2 519.3 L447.1 523.0 L449.5 527.1 L451.3 531.4 L452.3 534.8 L452.9 538.1 L457.5 570.1 L458.7 580.9 L459.5 596.4 L460.2 637.4 L460.8 648.1 L461.9 660.8 L463.7 673.3 L469.2 704.5 L470.4 709.2 L472.2 713.8 L474.2 717.5 L475.9 719.9 L478.7 723.3 L480.7 725.3 L484.2 728.1 L486.6 729.7 L490.5 731.7 L493.2 732.8 L497.4 734.0 L500.2 734.6 L504.6 735.0 L507.5 735.0 L511.8 734.5 L514.7 733.9 L518.9 732.6 L521.7 731.4 L523.9 730.3 L527.4 728.0 L531.3 724.8 L534.9 720.8 L537.3 717.4 L538.5 715.3 L540.6 710.7 L542.1 705.6 L542.7 701.5 L542.9 699.0 L542.7 693.9 L536.3 657.4 L534.3 648.2 L532.6 641.4 L530.0 632.2 L526.9 622.6 L513.3 583.1 L510.3 573.2 L508.2 565.2 L500.5 528.6 L500.0 524.0 L500.1 520.0 L500.6 515.8 L501.5 511.9 L502.9 507.9 L504.7 504.3 L508.0 499.5 L516.8 490.1 L519.9 486.2 L522.7 482.3 L526.0 477.1 L528.5 472.6 L531.3 466.9 L533.4 462.0 L535.6 455.9 L537.2 450.7 L538.8 444.2 L539.9 438.7 L540.9 431.9 L541.5 426.4 L541.9 419.1 L541.9 412.1 L541.3 401.2 L540.0 391.3 L518.7 270.4 L518.0 267.8 L516.6 264.6 L515.3 262.4 L512.9 259.8 L511.0 258.3 L509.0 257.1 L506.8 256.1 L504.5 255.4 L502.1 255.1 L499.7 255.0 L497.3 255.3 L495.0 255.8 L491.5 257.3 L489.6 258.6 L487.6 260.2 L486.1 261.9 L484.7 263.9 L483.6 266.0 L482.7 268.4 L482.2 270.6 L482.0 272.9 L482.3 276.5 L496.2 355.3 L496.4 358.2 L496.0 361.1 L495.1 363.9 L494.0 366.1 L492.1 368.4 L489.9 370.3 L487.7 371.5 L485.4 372.3 L481.9 373.0 L479.5 373.1 L477.1 372.9 L474.7 372.2 L472.0 371.0 L470.0 369.5 L468.3 367.8 L466.7 365.4 L465.7 363.1 L465.0 360.7 L451.1 282.0 L450.2 278.6 L448.6 275.4 L447.1 273.5 L445.6 271.8 L442.5 269.5 L440.4 268.5 L438.2 267.6 L435.8 267.1 L433.5 266.9 L429.7 267.2 L427.5 267.7 L425.2 268.6 L423.1 269.8 L421.3 271.1 L418.6 273.8 L416.7 276.8 L415.3 280.2 L414.6 283.7 L414.7 287.3 L428.7 367.1 L428.9 370.1 L428.6 373.0 L427.7 375.8 L426.5 378.0 L424.7 380.3 L422.8 381.9 L420.3 383.4 L418.0 384.2 L414.5 384.9 L411.5 385.0 L409.1 384.7 L406.8 384.0 L404.6 382.9 L402.6 381.4 L400.9 379.7 L399.4 377.7 L398.2 375.0 L397.6 372.6 L383.7 293.9 L382.7 290.5 L381.1 287.3 L378.8 284.4 L377.1 282.8 L375.1 281.5 L373.0 280.3 L370.8 279.6 L367.2 278.9 L364.7 278.8 L362.5 279.0 L358.9 280.0 L356.7 281.1 L354.7 282.3 L352.0 284.8 L349.7 287.8 L348.7 289.8 L347.9 291.9 L347.2 295.6 L347.2 299.2Z"/></svg>Anything But <a href="#join">Join the list</a></nav>
+    <div class="hero">
+      <div>
+        <h1 aria-label="Anything but sushi, burgers, pizza, expensive. Tacos?"><small>Anything but</small><span id="words" aria-hidden="true"><s>Sushi</s><s>Burgers</s><s>Pizza</s><s>Expensive</s><s>Tacos?</s></span></h1>
+        <p class="sub">An iPhone app for deciding where to eat with friends. Everyone swipes away what they don't want, and you eat at what's left.</p>
+        <form data-join novalidate>
+          <input type="email" id="email1" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
+          <button>Join the waiting list</button>
+          <p class="err" role="alert"></p>
+          <p class="msg">We keep your email only to tell you about Anything But.</p>
+        </form>
+      </div>
+      <div class="game" role="group" aria-label="Try it: swipe a food away">
+        <p class="strikes" id="strikes" aria-hidden="true"></p><div class="stack"><div class="card back"></div><div class="card front" id="card"><div class="pic" id="pic"></div><div class="info"><b id="name"></b><div class="shops" id="shops"></div></div><span class="stamp l" id="nah">Nope</span><span class="stamp r" id="yum">I'm down</span></div></div>
+        <div class="row" id="row"><button id="no" aria-label="Anything but this"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC4C6" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button id="yes" aria-label="I'm down"><svg viewBox="0 0 24 24" fill="#E5000F"><path d="M12 21C5 15.600 2 12.200 2 8.300 2 5.400 4.200 3.300 7 3.300c2 0 3.900 1.100 5 2.900 1.100-1.800 3-2.900 5-2.900 2.800 0 5 2.100 5 5 0 3.900-3 7.300-10 12.700z"/></svg></button></div>
+        <p class="sample" id="news" role="status"></p><p class="tiny">Example restaurants</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.near{padding-block:88px}.near .w{display:grid;gap:44px;align-items:center}.near p.big,.picky p.big{font-size:21px;margin-top:20px;max-width:26em}
+.list{list-style:none;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 20px 12px 12px;border-radius:30px;background:#FFE4E1}
+.list i{font-style:normal;width:64px;height:64px;border-radius:22px;background:var(--pink);display:grid;place-items:center;font-size:34px}
+.list b{font:700 19px/1.25 var(--shop);position:relative;display:table}.list span{font:500 15px var(--shop)}
+.list em{font-style:normal;font-size:15px;font-weight:600;text-align:right;color:var(--deep);max-width:8em;line-height:1.25}
+.list .off b,.list .off i{opacity:.62}.x::after{height:5px;left:-6px;right:-6px;background:var(--red);transform:rotate(-2deg)}
+.list .win{background:var(--red);color:var(--cream)}.list .win i{background:var(--cream)}.list .win em{color:var(--cream)}
+@media(max-width:400px){.list .x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}.list .x::after{display:none}}
+@media(max-width:560px){.list li{grid-template-columns:64px minmax(0,1fr)}.list em{grid-column:2;text-align:left;max-width:none;margin-top:-12px}}
+@media(min-width:940px){.near .w{grid-template-columns:.9fr 1.1fr}}
+</style>
+<section class="near">
+  <div class="w">
+    <div><h2>Every place near you. Then just one.</h2><p class="big">Say "anything but sushi" and every sushi spot disappears, for the whole group. It works on price and distance too. When four are left, you vote.</p><p style="font-size:15px;margin-top:14px">Example restaurants</p></div>
+    <ul class="list" aria-label="Example list with sample restaurants">
+      <li class="off"><i>🍣</i><div><b class="x">Hana Sushi &amp; Grill</b><span>Japanese · $$ · 1.2 mi</span></div><em>Maya said no sushi</em></li>
+      <li class="off"><i>🥩</i><div><b class="x">Bayside Steakhouse</b><span>Steak · $$$$ · 3.8 mi</span></div><em>Dev said not expensive</em></li>
+      <li class="win"><i>🌮</i><div><b>Taqueria El Rincón</b><span>Mexican · $ · 0.9 mi</span></div><em>Won, 3 of 4 votes</em></li>
+      <li class="off"><i>🍕</i><div><b class="x">Tony's Brick Oven Pizza</b><span>Pizza · $$ · 0.4 mi</span></div><em>Sam said no pizza</em></li>
+      <li class="off"><i>🍜</i><div><b class="x">Lotus Thai Kitchen</b><span>Thai · $$ · 2.1 mi</span></div><em>Sam said no thai</em></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.how{background:var(--ink);color:var(--cream);padding-block:88px;overflow:hidden}.steps{list-style:none;display:grid;gap:24px;margin-top:48px}
+.steps li{border-radius:44px;padding:34px 32px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;color:var(--ink);font-size:19px}
+.steps h3{font-size:42px;line-height:1.05;font-weight:700}
+.steps li:nth-child(1){background:var(--pink);transform:rotate(-2.500deg)}.steps li:nth-child(2){background:var(--red);color:var(--cream);transform:rotate(1.500deg)}.steps li:nth-child(3){background:var(--cream);transform:rotate(-1deg)}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li{min-height:290px}}
+</style>
+<section class="how">
+  <div class="w">
+    <h2>Swipe. Swipe. Eat.</h2>
+    <ol class="steps">
+      <li><h3>Start a plan</h3><p>Text your friends a link. It's invite only, up to 20 people.</p></li>
+      <li><h3>Swipe left on sushi</h3><p>Or burgers, or anything expensive. One swipe rules it out for everyone.</p></li>
+      <li><h3>Vote and go</h3><p>The final four go to a vote. A tie gets one more round.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.picky{background:var(--pink);padding-block:88px}.picky .w{display:grid;gap:44px;align-items:center}
+.chat{display:grid;gap:10px;max-width:440px;width:100%;justify-self:center}
+.chat p{width:fit-content;max-width:86%;padding:12px 20px;border-radius:26px;background:var(--cream)}.chat .me{justify-self:end;background:var(--red);color:var(--cream)}
+.chat .vote{max-width:100%;width:100%;border:4px solid var(--red);padding:20px 22px;border-radius:32px;font-weight:600;font-size:20px;line-height:1.3}
+.chat .vote span{display:flex;gap:10px;margin-top:14px;font-size:17px}.chat .vote span b{flex:1;text-align:center;padding:10px;border-radius:24px;background:var(--red);color:var(--cream);font-weight:600}.chat .vote span b+b{background:var(--pink);color:var(--deep)}
+@media(min-width:900px){.picky .w{grid-template-columns:1fr 1fr}}
+</style>
+<section class="picky">
+  <div class="w">
+    <div><h2>There's always one picky friend.</h2><p class="big">If someone rules out five things, the group can vote to take away their veto. They can still chat, suggest a place and vote.</p></div>
+    <div class="chat" role="img" aria-label="Example chat: Sam rules out Thai, Pizza and Indian, then the group is asked whether to remove Sam's veto.">
+      <p>anything but thai</p><p>anything but pizza</p><p>oh and anything but indian</p><p class="me">sam. please.</p>
+      <p class="vote">Sam has ruled out 5 things. Remove their veto?<span><b>Remove it</b><b>Let them be</b></span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.join{background:var(--red);color:var(--cream);padding-block:96px;text-align:center}.join form{margin-inline:auto;justify-content:center}
+footer{background:var(--red);color:var(--cream);padding-block:0 36px;font-size:16px;text-align:center}
+</style>
+<section class="join" id="join">
+  <div class="w">
+    <h2>Be first to the table.</h2>
+    <p class="sub" style="margin-inline:auto">Leave your email and we'll tell you when it's ready to download.</p>
+    <form data-join novalidate>
+      <input type="email" id="email2" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
+      <button>Join the waiting list</button>
+      <p class="err" role="alert"></p>
+      <p class="msg">We keep your email only to tell you about Anything But. It's stored with Supabase, our database service.</p>
+    </form>
+  </div>
+</section>
+<footer class="w" style="max-width:none">Anything But, 2026</footer>
+
+<script>
+{
+// ---------- waiting list ----------
+// The publishable key is meant to be public:
+// visitors can only call join_waitlist, which adds one email, has hourly limits and never reveals the list.
+const SUPABASE_URL = 'https://mcshcdvickpsixpudplr.supabase.co', SUPABASE_KEY = 'sb_publishable_cKdnyXYpzZD9GbuBBdUbIQ_9jodqDNq';
+const forms = [...document.querySelectorAll('[data-join]')];
+for (const form of forms) {
+  const input = form.elements.email, err = form.querySelector('.err'), btn = form.querySelector('button');
+  input.addEventListener('input', () => { err.textContent = ''; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim().toLowerCase(), bad = t => { err.textContent = t; input.focus(); };
+    if (!email) return bad('Add your email first.');
+    if (!/^[a-z0-9][a-z0-9._%+'-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return bad("That email doesn't look right. Check it and try again.");
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'Saving...';
+    try {
+      if (SUPABASE_URL) {
+        const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
+        if (!r.ok) throw new Error(r.status);
+      }
+      const panel = () => {
+        const box = document.createElement('div'), b = document.createElement('b'), t = document.createElement('span');
+        box.className = 'done'; box.tabIndex = -1; b.textContent = "You're on the list"; t.textContent = SUPABASE_URL ? `We'll email ${email} when it's ready.` : "This is a preview, so your email wasn't saved.";
+        box.append(b, t); return box;
+      }, mine = panel();
+      form.replaceWith(mine); for (const f of forms) if (f !== form) f.replaceWith(panel());
+      document.querySelector('.row .main')?.remove(); mine.focus();
+    } catch { btn.disabled = false; btn.textContent = 'Join the waiting list'; bad("That didn't save. Check your connection and try again."); }
+  });
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => forms.map(f => f.elements.email.value));
+hot?.ready?.(d => Array.isArray(d) && d.forEach((v, i) => { if (forms[i]) forms[i].elements.email.value = v; }));
+
+// ---------- the swipe demo: each card is a word in the headline ----------
+// Example restaurants, not real listings.
+const FOOD = [
+  ['Sushi', '🍣', 'Hana Sushi & Grill|$$ · 1.2 mi', 'Blue Fin Sushi Bar|$$$ · 2.6 mi'], ['Burgers', '🍔', "Miller's Burger Co.|$ · 0.7 mi", 'The Corner Grill|$$ · 1.9 mi'],
+  ['Pizza', '🍕', "Tony's Brick Oven Pizza|$$ · 0.4 mi", 'Napoli Pizzeria|$$ · 1.6 mi'], ['Expensive', '💸', 'Bayside Steakhouse|$$$$ · 3.8 mi', 'Maison Laurent|$$$$ · 4.2 mi'],
+  ['Tacos', '🌮', 'Taqueria El Rincón|$ · 0.9 mi', "Rosa's Cantina|$$ · 1.4 mi"], ['Thai', '🥘', 'Lotus Thai Kitchen|$$ · 2.1 mi', 'Bangkok House|$$ · 2.8 mi'],
+  ['Wings', '🍗', 'Big Mike\'s Wings|$ · 1.1 mi', 'Sideline Sports Bar|$$ · 2.0 mi'], ['Indian', '🍛', 'Taste of Punjab|$$ · 1.7 mi', 'Saffron Indian Cuisine|$$ · 3.1 mi'],
+  ['Ramen', '🍜', 'Kenji Ramen|$$ · 1.3 mi', 'Noodle House 88|$ · 2.2 mi'], ['BBQ', '🍖', 'Smokey Joe\'s BBQ|$$ · 2.9 mi', 'Hickory Pit|$$ · 4.0 mi'],
+  ['Pasta', '🍝', "Lucia's Trattoria|$$$ · 1.8 mi", 'Olive & Vine|$$ · 2.4 mi'], ['Fast food', '🍟', 'Quick Stop Grill|$ · 0.3 mi', 'Chicken Shack|$ · 0.8 mi'],
+  ['Seafood', '🦐', "Captain Ray's|$$$ · 3.5 mi", 'Harbor Fish House|$$ · 4.4 mi'], ['Korean', '🍲', 'Seoul Garden BBQ|$$ · 2.7 mi', 'Kimchi Kitchen|$$ · 3.3 mi'],
+  ['Brunch', '🥞', 'Sunrise Cafe|$ · 0.6 mi', 'The Copper Pan|$$ · 1.5 mi'], ['Far away', '🚗', 'Lakeside Inn|$$ · 8.2 mi', "Grandma Jo's Diner|$ · 9.6 mi"]
+].map(([w, p, ...shops]) => ({ w, p, shops: shops.map(x => x.split('|')) }));
+const $ = id => document.getElementById(id), card = $('card'), no = $('no'), yes = $('yes'), FINAL = 4;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, plain = ['Indian', 'Thai', 'BBQ', 'Korean'];
+let at = 0, state = {}, busy = false, over = false, startX = null, dx = 0, touched = false, top = 0, friend = 0;
+const FRIENDS = ['Maya', 'Dev', 'Sam'], small = matchMedia('(max-width: 939px)'), left = () => FOOD.filter(f => state[f.w] !== 'gone'), low = f => plain.includes(f.w) ? f.w : f.w.toLowerCase();
+const say = t => { $('news').textContent = t; };
+const place = x => {
+  card.style.transform = `translateX(${x}px) rotate(${x / 20 - 4}deg)`;
+  $('nah').style.opacity = Math.min(1, Math.max(0, (-x - 15) / 70)); $('yum').style.opacity = Math.min(1, Math.max(0, (x - 15) / 70));
+};
+// A few words fit, so the list rolls up as the cards go by.
+function words() {
+  const rows = small.matches ? 3 : 5;
+  const next = Math.min(Math.max(0, at - (rows - 2)), FOOD.length - rows), box = $('words');
+  box.replaceChildren(...FOOD.slice(next, next + rows).map((f, i) => { const e = document.createElement('s'); e.textContent = f.w + (i === rows - 1 && !state[f.w] ? '?' : ''); e.className = state[f.w] || ''; return e; }));
+  if (next > top) { box.classList.remove('roll'); void box.offsetWidth; box.classList.add('roll'); }
+  top = next;
+  $('strikes').replaceChildren(...FOOD.filter(f => state[f.w] === 'gone').slice(-3).map(f => { const e = document.createElement('s'); e.textContent = f.w; return e; }));
+}
+function shops(rows, pick) {
+  $('shops').replaceChildren(...rows.map(([name, info]) => {
+    const e = document.createElement(pick ? 'button' : 'div'), i = document.createElement('small'); i.textContent = info; e.append(name, i);
+    if (pick) e.onclick = () => pick(name, info); return e;
+  }));
+}
+const show = f => { $('pic').hidden = false; $('pic').textContent = f.p; $('name').textContent = f.w; shops(f.shops); place(0); };
+function buttons(...b) { $('row').replaceChildren(...b); }
+function wide(text, act, main) { const e = document.createElement('button'); e.className = 'wide' + (main ? ' main' : ''); e.textContent = text; e.onclick = act; return e; }
+const HINT = 'Swipe the card, or tap a button. 16 foods, down to four.';
+function reset() { at = 0; top = 0; friend = 0; state = {}; over = false; card.classList.remove('vote'); $('pic').style.fontSize = ''; words(); buttons(no, yes); show(FOOD[0]); say(HINT); }
+function signUp() {
+  const box = document.querySelector('#join input');
+  $('join').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); box.focus({ preventScroll: true });
+}
+function finish() {
+  over = true; const k = left(); place(0); words(); card.style.transform = 'none'; card.classList.add('vote');
+  $('pic').textContent = k.map(f => f.p).join(''); $('pic').style.fontSize = 'clamp(34px, 10vw, 46px)'; $('name').textContent = 'Final four'; buttons();
+  say('Four left, so your group votes. Tap the one you want.');
+  shops(k.map(f => f.shops[0]), (name, info) => {
+    const f = k.find(x => x.shops[0][0] === name); card.classList.remove('vote'); place(0); $('pic').style.fontSize = ''; $('pic').textContent = f.p; $('name').textContent = "You're going!"; shops([[name, info]]);
+    buttons(...(document.querySelector('.done') ? [] : [wide("Get it when it's ready", signUp, true)]), wide('Go again', () => { reset(); no.focus({ preventScroll: true }); })); say('That was easy.'); $('row').firstChild.focus({ preventScroll: true });
+  });
+  if (touched) $('shops').firstChild.focus({ preventScroll: true });
+}
+// After each of your swipes, a friend rules something out too. Nothing goes once four are left.
+function rule(f) { if (left().length > FINAL) { state[f.w] = 'gone'; return true; } }
+function friendRules() {
+  const ahead = FOOD.filter((f, i) => i > at + 1 && !state[f.w]), pool = ahead.length ? ahead : left().filter(f => f !== FOOD[at]);
+  const f = pool[Math.floor(Math.random() * pool.length)]; if (!f || !rule(f)) return '';
+  return ` ${FRIENDS[friend++ % 3]} said no ${low(f)}.`;
+}
+function fly(dir) {
+  if (busy || over) return;
+  busy = true; const f = FOOD[at], tapped = Math.abs(dx) < 60; dx = 0;
+  if (tapped) place(dir * 60);
+  setTimeout(() => {
+    card.classList.add('out'); card.style.transform = `translateX(${dir * (innerWidth * .6 + 220)}px) rotate(${dir * 22}deg)`;
+    if (dir < 0) rule(f); else state[f.w] = 'kept';
+    const other = friendRules();
+    const el = [...$('words').children].find(e => e.textContent.replace('?', '') === f.w); if (el) el.className = state[f.w];
+    say(`${dir < 0 ? `Anything but ${low(f)}.` : `${f.w} stays in.`}${other} ${left().length} left.`);
+    setTimeout(() => {
+      card.classList.remove('out'); card.classList.add('drag');
+      do at++; while (at < FOOD.length && state[FOOD[at].w]);
+      while (at >= FOOD.length && left().length > FINAL) rule(left()[Math.floor(Math.random() * left().length)]);
+      if (left().length <= FINAL) finish(); else { show(FOOD[at]); words(); }
+      void card.offsetWidth; card.classList.remove('drag'); busy = false;
+    }, 290);
+  }, tapped ? 220 : 0);
+}
+no.onclick = () => { touched = true; fly(-1); }; yes.onclick = () => { touched = true; fly(1); };
+card.addEventListener('pointerdown', e => { touched = true; if (busy || over) return; startX = e.clientX; dx = 0; card.classList.add('drag'); card.setPointerCapture(e.pointerId); });
+card.addEventListener('pointermove', e => { if (startX === null) return; dx = e.clientX - startX; place(dx); });
+const drop = e => { if (startX === null) return; startX = null; card.classList.remove('drag'); if (e.type === 'pointerup' && Math.abs(dx) > 90) fly(Math.sign(dx)); else { dx = 0; place(0); } };
+card.addEventListener('pointerup', drop); card.addEventListener('pointercancel', drop);
+reset();
+// Plays the first swipe by itself once the card is really on screen, then hands over.
+if (!calm) {
+  const seen = new IntersectionObserver(([v]) => {
+    if (!v.isIntersecting) return; seen.disconnect();
+    setTimeout(() => { if (!touched) fly(-1); }, 900); setTimeout(() => { if (!touched) say(`Your turn. ${HINT.split('.')[0]}. ${left().length} left.`); }, 4200);
+  }, { threshold: .75 });
+  seen.observe(card);
+}
+}
+</script>
+</body>
+</html>
