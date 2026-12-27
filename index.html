@@ -7,9 +7,9 @@
 <meta name="description" content="Decide where to eat by ruling out what nobody wants. Join the waiting list for the iPhone app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#E5000F">
-<meta property="og:title" content="Anything But"><meta property="og:description" content="Dinner, decided by what nobody wants. Join the waiting list."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Anything But"><meta property="og:description" content="Swipe away what you won't eat. See what's left."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gusRaRwUL5Rhfw4MLoKLCkedqMTrz1smD81V7FYAObw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wbFOO7lHUwWAMePjSQ58N/vPZHdnIIgB+zLHInX2b7Q='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -67,6 +67,10 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .strikes{display:none;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:18px;font-weight:600;margin-bottom:12px;min-height:27px}.strikes s{text-decoration:none;position:relative}.strikes s::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;border-radius:3px;background:var(--pink);transform:rotate(-3deg)}@media(max-width:939px){.strikes{display:flex}}
 .vote .shops button{background:var(--pink);border:0;border-radius:22px;padding:11px 18px;margin-top:6px;align-items:center}.vote .shops button:hover{background:#FFB0B3;color:var(--ink)}.vote .shops button::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--red);order:3}.vote .shops small{margin-left:auto}.vote .info{padding-inline:16px}.vote .shops button{min-height:44px}.vote .pic{min-height:70px}.vote .info>b{padding-inline:8px}
 .row .main{background:var(--ink)!important;color:var(--cream)!important}
+.row:has(.main){flex-wrap:wrap;gap:10px}.row .main:not(:only-child){flex:1 0 100%}.row button.wide{flex:1 0 auto}
+.from{font-size:24px;line-height:1.2;font-weight:600;text-align:center;text-wrap:balance;margin-bottom:18px}.turn .strikes{display:none}@media(max-width:939px){.turn .game{order:-1}}
+.pic[hidden]{display:none!important}.stack:has(.many){height:auto!important;touch-action:auto}.many{position:relative;inset:auto;margin:0 18px;cursor:default}.many .info{padding-top:26px}.stack:has(.many) .back{bottom:0}.many .shops{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.many .shops button{flex:1 0 auto;width:auto;margin:0;justify-content:center;padding:11px 16px}.many .shops button::after,.many .shops small{display:none}
+.turn .stack{height:clamp(330px,calc(100svh - 330px),470px)}.info p{font:500 16px/1.35 var(--shop);margin-top:6px}
 @media(max-width:400px){nav{font-size:19px;white-space:nowrap}nav a{font-size:15px;padding:9px 14px}.logo{width:40px;height:40px}.shops>*{flex-wrap:wrap;column-gap:10px;row-gap:0}.vote .shops button{padding:8px 16px}.vote .shops button::after{display:none}.row{gap:12px}.row button.wide{padding:0 20px}}
 </style>
 <header id="top">
@@ -80,11 +84,11 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
           <input type="email" id="email1" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
           <button>Join the waiting list</button>
           <p class="err" role="alert"></p>
-          <p class="msg">We keep your email only to tell you about Anything But.</p>
+          <p class="msg">About one short email a week, plus the download link. Unsubscribe any time.</p>
         </form>
       </div>
       <div class="game" role="group" aria-label="Try it: swipe a food away">
-        <p class="strikes" id="strikes" aria-hidden="true"></p><div class="stack"><div class="card back"></div><div class="card front next" id="next" aria-hidden="true"><div class="pic"></div><div class="info"><b></b><div class="shops"></div></div></div><div class="card front" id="card"><div class="pic" id="pic"></div><div class="info"><b id="name"></b><div class="shops" id="shops"></div></div><span class="stamp l" id="nah">Nope</span><span class="stamp r" id="yum">I'm down</span></div></div>
+        <p class="from" id="from" hidden></p><p class="strikes" id="strikes" aria-hidden="true"></p><div class="stack"><div class="card back"></div><div class="card front next" id="next" aria-hidden="true"><div class="pic"></div><div class="info"><b></b><div class="shops"></div></div></div><div class="card front" id="card"><div class="pic" id="pic"></div><div class="info"><b id="name"></b><div class="shops" id="shops"></div></div><span class="stamp l" id="nah">Nope</span><span class="stamp r" id="yum">I'm down</span></div></div>
         <div class="row" id="row"><button id="no" aria-label="Anything but this"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC4C6" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button id="yes" aria-label="I'm down"><svg viewBox="0 0 24 24" fill="#E5000F"><path d="M12 21C5 15.600 2 12.200 2 8.300 2 5.400 4.200 3.300 7 3.300c2 0 3.900 1.100 5 2.900 1.100-1.800 3-2.900 5-2.900 2.800 0 5 2.100 5 5 0 3.900-3 7.300-10 12.700z"/></svg></button></div>
         <p class="sample" id="news" role="status"></p><p class="tiny">Example restaurants</p>
       </div>
@@ -166,11 +170,11 @@ footer{background:var(--red);color:var(--cream);padding-block:0 36px;font-size:1
       <input type="email" id="email2" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
       <button>Join the waiting list</button>
       <p class="err" role="alert"></p>
-      <p class="msg">We keep your email only to tell you about Anything But. It's stored with Supabase, our database service.</p>
+      <p class="msg">About one short email a week, plus the download link. Unsubscribe any time. Your email is stored with Supabase, our database service.</p>
     </form>
   </div>
 </section>
-<footer class="w" style="max-width:none">Anything But, 2026</footer>
+<footer class="w" style="max-width:none">Anything But, 2026<br>We count taps here as daily totals. No cookies, and nothing about you.</footer>
 
 <style>
 dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius:40px;width:min(440px,calc(100vw - 32px));overflow:visible}
@@ -185,7 +189,7 @@ dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius
       <input type="email" id="email3" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
       <button>Join the waiting list</button>
       <p class="err" role="alert"></p>
-      <p class="msg">We keep your email only to tell you about Anything But.</p>
+      <p class="msg">About one short email a week, plus the download link. Unsubscribe any time.</p>
     </form>
   </div>
 </dialog>
@@ -196,6 +200,18 @@ dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius
 // The publishable key is meant to be public:
 // visitors can only call join_waitlist, which adds one email, has hourly limits and never reveals the list.
 const SUPABASE_URL = 'https://mcshcdvickpsixpudplr.supabase.co', SUPABASE_KEY = 'sb_publishable_cKdnyXYpzZD9GbuBBdUbIQ_9jodqDNq';
+// Adds one to today's total for a fixed event name. Nothing about the visitor is sent, and nothing breaks if it fails.
+const count = e => { if (SUPABASE_URL && !navigator.webdriver) fetch(SUPABASE_URL + '/rest/v1/rpc/count_event', { method: 'POST', keepalive: true, headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_event: e }) }).catch(() => {}); };
+// Opens the phone's share sheet, or copies the message where there isn't one.
+async function send(btn, tell, text, link) {
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Anything But', text, url: link }); return true; }
+    await navigator.clipboard.writeText(`${text} ${link}`); tell('Copied. Paste it in the group chat.');
+    const was = btn.textContent; if (was !== 'Copied') { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = was; }, 3000); }
+    return true;
+  } catch (e) { if (e.name !== 'AbortError') tell(`Send them this: ${link}`); return false; }
+}
+let fromLink = false;
 const forms = [...document.querySelectorAll('[data-join]')];
 for (const form of forms) {
   const input = form.elements.email, err = form.querySelector('.err'), btn = form.querySelector('button');
@@ -211,18 +227,13 @@ for (const form of forms) {
         const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
         if (!r.ok) throw (await r.text()).includes('slow down') ? 'busy' : r.status;
       }
+      count(fromLink ? 'join_from_link' : 'join');
       const panel = () => {
         const box = document.createElement('div'), b = document.createElement('b'), t = document.createElement('span');
         box.className = 'done'; box.tabIndex = -1; b.textContent = "You're on the list"; t.textContent = SUPABASE_URL ? `We'll email ${email} when it's ready.` : "This is a preview, so your email wasn't saved.";
         const share = document.createElement('button'), note = document.createElement('p'); share.type = 'button'; share.textContent = 'Send it to your friends'; note.className = 'copied'; note.setAttribute('role', 'status');
         const tell = t => { note.textContent = t; note.scrollIntoView({ block: 'nearest' }); };
-        share.onclick = async () => {
-          const link = 'https://anythingbut.live/', text = 'Where are we eating? Anything but sushi.';
-          try {
-            if (navigator.share) return await navigator.share({ title: 'Anything But', text, url: link });
-            await navigator.clipboard.writeText(link); tell('Link copied. Paste it in the group chat.'); share.textContent = 'Link copied'; setTimeout(() => { share.textContent = 'Send it to your friends'; }, 3000);
-          } catch (e) { if (e.name !== 'AbortError') tell('Send them this: https://anythingbut.live'); }
-        };
+        share.onclick = async () => { if (await send(share, tell, 'Where are we eating? Anything but sushi.', 'https://anythingbut.live/')) count('share_list'); };
         box.append(b, t, share, note); return box;
       }, mine = panel();
       form.replaceWith(mine); for (const f of forms) if (f !== form) f.replaceWith(panel());
@@ -252,6 +263,23 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, plain = ['I
 let at = 0, state = {}, busy = false, over = false, startX = null, dx = 0, touched = false, top = 0, friend = 0, speed = 0, lastT = 0;
 const FRIENDS = ['Maya', 'Dev', 'Sam'], small = matchMedia('(max-width: 939px)'), left = () => FOOD.filter(f => state[f.w] !== 'gone'), low = f => plain.includes(f.w) ? f.w : f.w.toLowerCase();
 const say = t => { $('news').textContent = t; };
+// A link can carry what your friends already ruled out, one letter per food: #no=ac is sushi and pizza. It stays in the browser, and anything else is ignored.
+let turn = false, theirs = [], mine = [];
+const list = fs => { const w = fs.map(low); return w.length > 3 ? `${w.slice(0, 2).join(', ')} and ${w.length - 2} more` : w.join(', ').replace(/, ([^,]*)$/, ' and $1'); };
+function readLink() {
+  const m = /^#no=([a-p]{0,12})$/.exec(location.hash); turn = fromLink = !!m;
+  theirs = m ? [...new Set(m[1])].map(c => FOOD[c.charCodeAt(0) - 97]) : [];
+  document.body.classList.toggle('turn', turn); $('from').hidden = !turn; document.querySelector('.tiny').hidden = turn;
+  return turn;
+}
+function greet() {
+  $('from').textContent = theirs.length ? `Your friends said anything but ${list(theirs)}. Your turn.` : 'Your friends want to know what you won\'t eat. Your turn.';
+}
+const link = () => 'https://anythingbut.live/#no=' + [...new Set([...theirs, ...mine])].map(f => String.fromCharCode(97 + FOOD.indexOf(f))).sort().join('');
+function sender(label, event, text, url) { const b = wide(label, async () => { if (await send(b, say, text(), url())) event && count(event); }, true); return b; }
+const NEXT = 'Go one at a time, then send on the new link. Your turn:';
+const invite = () => mine.length ? `Where are we eating? I said anything but ${list(mine)}. ${NEXT}` : `Where are we eating? I'm easy. ${NEXT}`;
+const later = () => document.querySelector('.done') ? [] : [wide("Join the list", signUp)];
 const place = x => {
   card.style.transform = `translate3d(${x}px,0,0) rotate(${x / 20 - 4}deg)`; under.style.transform = `rotate(-4deg) scale(${.92 + Math.min(1, Math.abs(x) / 160) * .08})`;
   $('nah').style.opacity = Math.min(1, Math.max(0, (-x - 15) / 70)); $('yum').style.opacity = Math.min(1, Math.max(0, (x - 15) / 70));
@@ -271,16 +299,23 @@ function shops(rows, pick, box = $('shops')) {
     if (pick) e.onclick = () => pick(name, info); return e;
   }));
 }
-const show = f => { $('pic').hidden = false; $('pic').innerHTML = art(f); $('name').textContent = f.w; shops(f.shops); peek(); place(0); };
+const show = f => { $('pic').hidden = false; $('pic').innerHTML = art(f); $('name').textContent = f.w; shops(turn ? [] : f.shops); peek(); place(0); };
 const ahead = () => FOOD.findIndex((f, i) => i > at && !state[f.w]);
 function peek(last) {
   const f = FOOD[ahead()]; under.hidden = last || !f; if (under.hidden) return;
-  under.querySelector('.pic').innerHTML = art(f); under.querySelector('b').textContent = f.w; shops(f.shops, null, under.querySelector('.shops'));
+  under.querySelector('.pic').innerHTML = art(f); under.querySelector('b').textContent = f.w; shops(turn ? [] : f.shops, null, under.querySelector('.shops'));
 }
 function buttons(...b) { $('row').replaceChildren(...b); }
 function wide(text, act, main) { const e = document.createElement('button'); e.className = 'wide' + (main ? ' main' : ''); e.textContent = text; e.onclick = act; return e; }
 const HINT = 'Swipe the card, or tap a button. 16 foods, down to four.';
-function reset() { at = 0; top = 0; friend = 0; state = {}; over = false; card.classList.remove('vote'); words(); buttons(no, yes); show(FOOD[0]); say(HINT); }
+function reset() {
+  at = 0; top = 0; friend = 0; state = {}; mine = []; over = false; card.classList.remove('vote', 'many');
+  for (const f of theirs) state[f.w] = 'gone';
+  while (state[FOOD[at].w]) at++;
+  words(); buttons(no, yes); greet();
+  if (left().length <= FINAL) return finish();
+  show(FOOD[at]); say(turn ? `Swipe away what you won't eat. ${left().length} left.` : HINT);
+}
 // The sign-up popup, opened by the top button and at the end of the demo.
 const pop = $('pop');
 function signUp() {
@@ -296,15 +331,32 @@ document.addEventListener('pointerdown', e => {
   const b = e.target.closest('button, nav a'); if (b && !b.disabled && !calm) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)', offset: .4 }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
 });
 function finish() {
-  over = true; const k = left(); under.hidden = true; place(0); words(); card.style.transform = 'none'; card.classList.add('vote');
-  $('pic').innerHTML = art(...k); $('name').textContent = 'Final four'; buttons();
-  say('Four left, so your group votes. Tap the one you want.');
-  shops(k.map(f => f.shops[0]), (name, info) => {
-    const f = k.find(x => x.shops[0][0] === name); card.classList.remove('vote'); place(0); $('pic').innerHTML = art(f); $('name').textContent = "You're going!"; shops([[name, info]]);
-    buttons(...(document.querySelector('.done') ? [] : [wide("Get it when it's ready", signUp, true)]), wide('Go again', () => { reset(); no.focus({ preventScroll: true }); })); say('That was easy.'); $('row').firstChild.focus({ preventScroll: true });
+  if (turn) $('from').textContent = 'Down to four. You pick for everyone.';
+  choose('Final four', turn ? 'Tap the one you want.' : 'Four left, so your group votes. Tap the one you want.');
+}
+// Lists what's left as choices. A real group settles on a food, never on one of our made-up restaurants.
+function choose(title, hint) {
+  over = true; const k = left(), many = k.length > FINAL; under.hidden = true; place(0); words(); card.style.transform = 'none'; card.classList.add('vote'); card.classList.toggle('many', many);
+  $('pic').hidden = many; $('pic').innerHTML = many ? '' : art(...k); $('name').textContent = title; buttons(); say(hint);
+  shops(k.map(f => turn ? [f.w, ''] : f.shops[0]), (name, info) => {
+    const f = k.find(x => (turn ? x.w : x.shops[0][0]) === name); card.classList.remove('vote', 'many'); place(0); $('pic').hidden = false; $('pic').innerHTML = art(f);
+    $('name').textContent = turn ? f.w : "You're going!"; turn ? $('shops').replaceChildren() : shops([[name, info]]);
+    count(turn ? 'link_done' : 'demo_done');
+    const again = wide('Go again', () => { reset(); no.focus({ preventScroll: true }); });
+    if (turn) { buttons(sender('Tell the group', '', () => `It's settled: ${{ Expensive: 'somewhere expensive', 'Far away': 'somewhere far away' }[f.w] || low(f)}. Decided on Anything But.`, () => 'https://anythingbut.live/'), ...later(), again); say('Let them know.'); $('from').textContent = "It's settled."; }
+    else { buttons(sender('Play it with your friends', 'share_demo', invite, link), ...later(), again); say('Now for real. The link takes your nopes with it.'); }
+    $('row').firstChild.focus({ preventScroll: true });
   });
   if (!calm) card.animate([{ transform: 'scale(.88)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,1.2,.4,1)' });
   if (touched) $('shops').firstChild.focus({ preventScroll: true });
+}
+// Everyone who opened the link has had a go and more than four are left, so it moves to the next friend.
+function passOn() {
+  over = true; const k = left(); under.hidden = true; words(); card.style.transform = 'none'; $('nah').style.opacity = $('yum').style.opacity = 0; card.classList.add('vote');
+  $('pic').innerHTML = art(...k.slice(0, 4)); $('name').textContent = `${k.length} left`;
+  const p = document.createElement('p'); p.textContent = `Still in: ${k.map(low).join(', ')}.`; $('shops').replaceChildren(p);
+  $('from').textContent = "Got it. Who's next?"; buttons(sender('Pass it on', 'pass_on', invite, link), wide("Everyone's gone? Pick now", () => { $('from').textContent = 'You pick for everyone.'; choose("What'll it be?", 'Tap the one you want.'); })); say("Send the new link to one friend who hasn't gone. It carries everyone's nopes.");
+  if (touched) $('row').firstChild.focus({ preventScroll: true });
 }
 // After each of your swipes, a friend rules something out too. Nothing goes once four are left.
 function rule(f) { if (left().length > FINAL) { state[f.w] = 'gone'; return true; } }
@@ -316,8 +368,8 @@ function friendRules() {
 function fly(dir) {
   if (busy || over) return;
   busy = true; const f = FOOD[at], tapped = !dx; dx = 0;
-  if (dir < 0) rule(f); else state[f.w] = 'kept';
-  const other = friendRules(), el = [...$('words').children].find(e => e.textContent.replace('?', '') === f.w); if (el) el.className = state[f.w];
+  if (dir < 0) { rule(f); if (touched) mine.push(f); } else state[f.w] = 'kept';
+  const other = turn ? '' : friendRules(), el = [...$('words').children].find(e => e.textContent.replace('?', '') === f.w); if (el) el.className = state[f.w];
   say(`${dir < 0 ? `Anything but ${low(f)}.` : `${f.w} stays in.`}${other} ${left().length} left.`);
   peek(left().length <= FINAL || ahead() < 0);
   card.classList.add('out'); card.classList.toggle('tap', tapped); (dir < 0 ? $('nah') : $('yum')).style.opacity = 1;
@@ -325,8 +377,8 @@ function fly(dir) {
   setTimeout(() => {
     card.classList.remove('out', 'tap'); card.classList.add('drag');
     do at++; while (at < FOOD.length && state[FOOD[at].w]);
-    while (at >= FOOD.length && left().length > FINAL) rule(left()[Math.floor(Math.random() * left().length)]);
-    if (left().length <= FINAL) finish(); else { show(FOOD[at]); words(); }
+    while (!turn && at >= FOOD.length && left().length > FINAL) rule(left()[Math.floor(Math.random() * left().length)]);
+    if (left().length <= FINAL) finish(); else if (at >= FOOD.length) passOn(); else { show(FOOD[at]); words(); }
     void card.offsetWidth; card.classList.remove('drag'); busy = false;
   }, calm ? 0 : tapped ? 460 : 340);
 }
@@ -335,9 +387,11 @@ card.addEventListener('pointerdown', e => { touched = true; if (busy || over) re
 card.addEventListener('pointermove', e => { if (startX === null) return; const was = dx; dx = e.clientX - startX; speed = .6 * speed + .4 * (dx - was) / Math.max(1, e.timeStamp - lastT); lastT = e.timeStamp; place(dx); });
 const drop = e => { if (startX === null) return; startX = null; card.classList.remove('drag'); if (e.type === 'pointerup' && (Math.abs(dx) > 90 || (Math.abs(dx) > 25 && e.timeStamp - lastT < 80 && Math.abs(speed) > .5 && speed * dx > 0))) fly(Math.sign(dx)); else { dx = 0; place(0); } };
 card.addEventListener('pointerup', drop); card.addEventListener('pointercancel', drop);
+if (readLink()) count('link_open');
 reset();
+addEventListener('hashchange', () => { if (location.hash.startsWith('#no=') && readLink()) { count('link_open'); reset(); scrollTo(0, 0); } });
 // Plays the first swipe by itself once the card is really on screen, then hands over.
-if (!calm) {
+if (!calm && !turn) {
   const seen = new IntersectionObserver(([v]) => {
     if (!v.isIntersecting) return; seen.disconnect();
     setTimeout(() => { if (!touched) fly(-1); }, 900); setTimeout(() => { if (!touched) say(`Your turn. ${HINT.split('.')[0]}. ${left().length} left.`); }, 4200);

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unsubscribe from Anything But</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#E5000F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D9MRKVCVXizNhUWFi8E3oCIEov+rEku8XgIqHEQTgmU='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#E5000F;color:#FFFBEF;font:500 20px/1.5 Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
+main{max-width:480px}img{width:64px;height:64px;border-radius:15px;border:2px solid #FFFBEF}h1{font-size:clamp(40px,11vw,60px);line-height:1.05;margin:22px 0 14px;text-wrap:balance}p{margin:0}
+button{font:inherit;font-weight:600;min-height:58px;border:0;border-radius:29px;padding:0 32px;background:#4B0A13;color:#FFFBEF;cursor:pointer;margin-top:26px}button:hover{background:#2F050B}button[disabled]{opacity:.6}a{color:inherit}:focus-visible{outline:4px solid #4B0A13;outline-offset:3px}
+</style>
+</head>
+<body>
+<main><a href="/"><img src="apple-touch-icon.png" alt="Anything But"></a><h1 id="h" tabindex="-1">Stop the emails?</h1><p id="p" role="status">You'll come off the list and won't hear from us again.</p><button id="b">Unsubscribe</button></main>
+<script>
+{
+// The link in each email ends in a private code for that address. It sits after the #, so it isn't sent to the web host.
+const SUPABASE_URL = 'https://mcshcdvickpsixpudplr.supabase.co', SUPABASE_KEY = 'sb_publishable_cKdnyXYpzZD9GbuBBdUbIQ_9jodqDNq';
+const $ = id => document.getElementById(id), b = $('b'), token = location.hash.slice(1); let off = false;
+if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(token)) { $('h').textContent = "That link isn't complete"; $('p').textContent = 'Open the unsubscribe link from the bottom of one of our emails.'; b.remove(); }
+b.onclick = async () => {
+  b.disabled = true; b.textContent = 'One second...';
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + (off ? 'resubscribe' : 'unsubscribe'), { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) });
+    if (!r.ok) throw r.status;
+    if (off) { $('h').textContent = "You're back"; $('p').textContent = "We'll keep you posted."; b.remove(); $('h').focus(); return; }
+    $('h').textContent = "You're off the list"; $('p').textContent = 'No more emails from us.'; b.disabled = false; b.textContent = 'Undo'; off = true; $('h').focus();
+  } catch { b.disabled = false; b.textContent = 'Try again'; $('p').textContent = "That didn't go through. Check your connection and try again."; }
+};
+}
+</script>
+</body>
+</html>
