@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Swipe away what you won't eat, then pass it on."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZIbiLzcpNIrGfK/c767tC2yWp20fa27h9AJjYTfMbZM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P5suBTWt1IT+XgCv1rLpV2Atpl9mUc56ojij1+wEDa4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -44,7 +44,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .err{order:-1;flex-basis:100%;background:var(--cream);color:var(--deep);border-radius:20px;padding:12px 22px;font-size:17px;font-weight:600}.err:empty{display:none}
 .done{background:var(--cream);color:var(--ink);border-radius:32px;padding:22px 28px;margin-top:26px;max-width:500px;text-align:left;outline-offset:3px}.done b{display:block;font-size:30px;line-height:1.15;color:var(--red)}.done span{overflow-wrap:anywhere;display:block}.done button{margin-top:16px;min-height:52px;border:0;border-radius:26px;padding:10px 26px;background:var(--red);color:var(--cream);font-weight:600}.done button:hover{background:var(--deep)}.copied{font-size:16px;margin-top:10px}.copied:empty{display:none}.ask{margin-top:18px;border-top:2px solid var(--pink);padding-top:14px;font-size:16px}.done .ask button{margin:10px 6px 0 0;min-height:44px;padding:8px 14px;font-size:16px;background:var(--pink);color:var(--ink)}.done .ask button:hover{background:#FFB0B3}.join .done{margin-inline:auto}
 .game{justify-self:center;width:min(100%,390px)}
-.stack{position:relative;height:470px;touch-action:pan-y}
+.stack{position:relative;height:clamp(340px,calc(100svh - 360px),470px);touch-action:pan-y}
 .card{position:absolute;inset:0 18px 12px;border-radius:44px;overflow:hidden;user-select:none;-webkit-user-select:none}
 .back{background:var(--pink);transform:rotate(7deg) translate(12px,4px)}
 .front{background:var(--cream);color:var(--ink);cursor:grab;display:flex;flex-direction:column;will-change:transform;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
@@ -61,7 +61,10 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .row button{width:76px;height:76px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--cream);transition:transform .15s}
 .row #no{background:var(--ink)}.row button.wide{width:auto;height:58px;padding:0 30px;border-radius:29px;font-weight:600;color:var(--deep);align-self:center}
 .row svg{width:34px;height:34px}
-.sample{font-size:16px;text-align:center;margin-top:12px;min-height:1.5em}.sample.roast{background:var(--cream);color:var(--ink);border-radius:26px;padding:12px 20px;font-size:18px;line-height:1.3;font-weight:600;display:grid;place-items:center;text-wrap:balance}.sample{min-height:94px}@media(max-width:360px){.sample{min-height:118px}}.tiny{margin-top:8px}.tiny{font-size:14px;text-align:center}
+.sample{font-size:16px;text-align:center;margin-top:12px;min-height:1.5em}.sample:has(span){display:flex;flex-direction:column;gap:6px;text-align:left}.sample span{width:fit-content;max-width:92%;padding:6px 15px;border-radius:20px;background:var(--cream);color:var(--ink);line-height:1.3;font-weight:500}.sample span b{color:var(--deep);font-weight:700}.sample .you{align-self:flex-end;background:var(--ink);color:var(--cream)}.sample{min-height:172px}.turn .sample{min-height:48px}
+@media(max-height:780px){.pic{min-height:0}.pic svg{height:min(176px,100%)}.front:not(.vote) .shops>:nth-child(2){display:none}body:not(.turn) .front.vote .pic{display:none}body:not(.turn) .front.vote .info{padding-top:22px}}
+.vote .shops button.mine{background:var(--red);color:var(--cream)}.vote .shops button.mine::after{background:var(--cream)}.shops button[disabled]{cursor:default}
+.tiny{margin-top:8px}.tiny{font-size:14px;text-align:center}
 @media(min-width:940px){.hero{grid-template-columns:1.25fr .75fr;padding-block:16px 88px}h1{font-size:clamp(56px,min(9.4vw,9.9vh),124px)}.sub{margin-top:16px}form,.done{margin-top:18px}}
 @media(max-width:939px){h1{font-size:clamp(54px,16vw,120px)}.hero{gap:28px;padding-block:8px 64px}nav{padding-block:14px}}
 .strikes{display:none;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:18px;font-weight:600;margin-bottom:12px;min-height:27px}.strikes s{text-decoration:none;position:relative}.strikes s::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;border-radius:3px;background:var(--pink);transform:rotate(-3deg)}@media(max-width:939px){.strikes{display:flex}}
@@ -175,7 +178,7 @@ footer a{color:inherit}footer{background:var(--red);color:var(--cream);padding-b
     </form>
   </div>
 </section>
-<footer class="w" style="max-width:none">Anything But, 2026 &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:support@anythingbut.live">Contact</a><br>We count taps here as daily totals. No cookies, and nothing about you.</footer>
+<footer class="w" style="max-width:none">Anything But, 2026 &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:support@anythingbut.live">Contact</a><br>We only count taps as daily totals. No cookies.</footer>
 
 <style>
 dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius:40px;width:min(440px,calc(100vw - 32px));overflow:visible}
@@ -263,31 +266,31 @@ const FOOD = [
   ['Seafood', "Captain Ray's|$$ · 1.5 mi", 'Harbor Fish House|$$ · 2.2 mi'], ['Korean', 'Seoul Garden|$$ · 2.7 mi', 'Kimchi Kitchen|$$ · 2.3 mi'],
   ['Brunch', 'Sunrise Cafe|$ · 0.6 mi', 'The Copper Pan|$$ · 1.5 mi'], ['Far away', 'Lakeside Inn|$$ · 8.2 mi', "Grandma Jo's Diner|$ · 9.6 mi"]
 ].map(([w, ...shops]) => ({ w, shops: shops.map(x => x.split('|')) }));
-// One line per food, shown when a pretend friend rules it out. The joke is on the friend, never the food.
-const ROAST = {
-  "Sushi": "Owns the nice chopsticks. They're decor.",
-  "Burgers": "Will still steal your fries.",
-  "Pizza": "Who hurt you, WHO?",
-  "Expensive": "Still owes you $11, by the way.",
-  "Tacos": "That's turning down free chips. Check on WHO.",
-  "Thai": "Said \"Thai hot\" once, with confidence. Once.",
-  "Wings": "Wore white. That's the whole reason.",
-  "Indian": "Just doesn't want to share the naan.",
-  "Ramen": "Takes photos for ten minutes, then says it's cold.",
-  "BBQ": "Strong opinions on smoking meat. Has never smoked meat.",
-  "Pasta": "\"I'll just make it at home.\" Owns one pot.",
-  "Fast food": "We can all see the bag in your car, WHO.",
-  "Seafood": "Lives in Florida. Let that sit.",
-  "Korean": "Nine K-dramas deep, and still no.",
-  "Brunch": "That would mean being awake.",
-  "Far away": "Has been \"five minutes away\" since 2022.",
+// The pretend group chat. You say no to a food and a friend answers. The joke is on you, never the food.
+const REPLY = {
+  Sushi: "you own the nice chopsticks. they're decor", Burgers: "you're still gonna steal my fries", Pizza: 'who hurt you?', Expensive: 'you still owe me $11', Tacos: "you're turning down free chips. are you ok",
+  Thai: 'you said "thai hot" once. once.', Wings: "you wore white, didn't you", Indian: "you just don't wanna share the naan", Ramen: "you'd take pics til it's cold anyway", BBQ: "you have opinions on smoking meat. you've never smoked meat",
+  Pasta: '"i\'ll just make it at home." you own one pot', 'Fast food': 'we can see the bag in your car', Seafood: 'you live in FLORIDA', Korean: 'nine k-dramas deep and still no', Brunch: "so you'd have to be awake", 'Far away': 'you\'ve been "5 minutes away" since 2022'
 };
+const REACT = ['lmaooo', 'every time', 'bro', 'not again', 'ok fair', 'i was gonna say that', 'called it', 'here we go'];
 const art = (...f) => f.map(x => `<svg><use href="#f-${x.w.toLowerCase().replace(' ', '-')}"/></svg>`).join(''); // drawings are in scripts/food_icons.py
 const $ = id => document.getElementById(id), card = $('card'), under = $('next'), no = $('no'), yes = $('yes'), FINAL = 4;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, plain = ['Indian', 'Thai', 'BBQ', 'Korean'];
 let at = 0, state = {}, busy = false, over = false, startX = null, dx = 0, touched = false, top = 0, friend = 0, speed = 0, lastT = 0;
 const FRIENDS = ['Maya', 'Dev', 'Sam'], small = matchMedia('(max-width: 939px)'), tally = () => { $('tally').textContent = turn ? '' : over ? 'Example restaurants' : `${left().length} left. Example restaurants.`; }, left = () => FOOD.filter(f => state[f.w] !== 'gone'), low = f => plain.includes(f.w) ? f.w : f.w.toLowerCase();
-const say = (t, roast) => { $('news').textContent = t; $('news').classList.toggle('roast', !!roast); tally(); };
+const say = t => { clearTimeout(chatting); $('news').textContent = t; tally(); };
+// Shows chat bubbles one after another. A new swipe clears the old ones.
+let chatting = 0;
+function chat(lines, gap = 420, then) {
+  say(''); const box = $('news');
+  const next = () => {
+    const l = lines.shift(); if (!l) return then?.();
+    const [who, text] = l, e = document.createElement('span'), b = document.createElement('b'); e.className = who ? 'them' : 'you'; if (who) { b.textContent = who; e.append(b, ' '); } e.append(text); box.append(e);
+    if (!calm) e.animate([{ transform: 'translateY(10px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
+    chatting = setTimeout(next, gap);
+  };
+  next();
+}
 // A link can carry what your friends already ruled out, one letter per food: #no=ac is sushi and pizza. It stays in the browser, and anything else is ignored.
 let turn = false, theirs = [], mine = [];
 const list = fs => { const w = fs.map(low); return w.length > 3 ? `${w.slice(0, 2).join(', ')} and ${w.length - 2} more` : w.join(', ').replace(/, ([^,]*)$/, ' and $1'); };
@@ -312,8 +315,13 @@ const place = x => {
 // A few words fit, so the list rolls up as the cards go by.
 function words() {
   const rows = small.matches ? 3 : 5;
-  const next = Math.min(Math.max(0, at - (rows - 2)), FOOD.length - rows), box = $('words');
-  box.replaceChildren(...FOOD.slice(next, next + rows).map((f, i) => { const e = document.createElement('s'); e.textContent = f.w + (i === rows - 1 && !state[f.w] ? '?' : ''); e.className = state[f.w] || ''; return e; }));
+  // Foods you kept don't belong under "Anything but". Once it's over, only what was ruled out stays.
+  const now = FOOD[at], list = FOOD.filter(f => state[f.w] === 'gone' || (!over && (!state[f.w] || f === now) && state[f.w] !== 'kept'));
+  const here = list.indexOf(now), box = $('words'), next = Math.max(0, Math.min(over || here < 0 ? list.length : here - (rows - 2), list.length - rows));
+  const shown = list.slice(next, next + rows).map((f, i) => { const e = document.createElement('s'); e.textContent = f.w + (i === rows - 1 && !state[f.w] ? '?' : ''); e.className = state[f.w] || ''; return e; });
+  if (!shown.length) { const e = document.createElement('s'); e.textContent = 'Nothing'; shown.push(e); }
+  while (shown.length < rows) { const e = document.createElement('s'); e.textContent = '\u00a0'; shown.push(e); }
+  box.replaceChildren(...shown);
   if (next > top) { box.classList.remove('roll'); void box.offsetWidth; box.classList.add('roll'); }
   top = next;
   $('strikes').replaceChildren(...FOOD.filter(f => state[f.w] === 'gone').slice(-3).map(f => { const e = document.createElement('s'); e.textContent = f.w; return e; }));
@@ -358,7 +366,7 @@ document.addEventListener('pointerdown', e => {
 });
 function finish() {
   if (turn) $('from').textContent = 'Down to four. You pick for everyone.';
-  choose('Final four', turn ? 'Tap the one you want.' : 'Four left, so your group votes. Tap the one you want.');
+  choose('Final four', turn ? 'Tap the one you want.' : 'Four left. Tap your vote.');
   if (turn) buttons(sender('Let someone else pick', 'pass_on', () => "We're down to four. You pick:", link));
 }
 // Lists what's left as choices. A real group settles on a food, never on one of our made-up restaurants.
@@ -366,14 +374,20 @@ function choose(title, hint) {
   over = true; const k = left(), many = k.length > FINAL; under.hidden = true; place(0); words(); card.style.transform = 'none'; card.classList.add('vote'); card.classList.toggle('many', many);
   $('pic').hidden = many; $('pic').innerHTML = many ? '' : art(...k); $('name').textContent = title; buttons(); say(hint);
   shops(k.map(f => turn ? [f.w, ''] : f.shops[0]), (name, info) => {
-    const f = k.find(x => (turn ? x.w : x.shops[0][0]) === name); card.classList.remove('vote', 'many'); place(0); $('pic').hidden = false; $('pic').innerHTML = art(f);
+    const f = k.find(x => (turn ? x.w : x.shops[0][0]) === name);
+    if (turn) return settled(f, name, info);
+    for (const b of $('shops').children) { b.disabled = true; b.classList.toggle('mine', b.firstChild.data === name); }
+    chat([['', `${name}`], ['Maya', `picked ${name}`], ['Sam', `picked ${name}`], ['Dev', 'is still typing...']], 520, () => settled(f, name, info));
+  });
+  const settled = (f, name, info) => {
+    card.classList.remove('vote', 'many'); place(0); $('pic').hidden = false; $('pic').innerHTML = art(f);
     $('name').textContent = turn ? f.w : "You're going!"; turn ? $('shops').replaceChildren() : shops([[name, info]]);
     count(turn ? 'link_done' : 'demo_done');
     const again = wide('Go again', () => { reset(); no.focus({ preventScroll: true }); });
     if (turn) { buttons(sender('Tell the group', '', () => `It's settled: ${{ Expensive: 'somewhere expensive', 'Far away': 'somewhere far away' }[f.w] || low(f)}. Decided on Anything But.`, () => 'https://anythingbut.live/'), ...later(), again); say('Let them know.'); $('from').textContent = "It's settled."; }
     else { buttons(sender('Play it with your friends', 'share_demo', invite, link), ...later(), again); say('Want this for your real group chat?'); }
     $('row').firstChild.focus({ preventScroll: true });
-  });
+  };
   if (!calm) card.animate([{ transform: 'scale(.88)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,1.2,.4,1)' });
   if (touched) $('shops').firstChild.focus({ preventScroll: true });
 }
@@ -390,14 +404,18 @@ function rule(f) { if (left().length > FINAL) { state[f.w] = 'gone'; return true
 function friendRules() {
   const up = ahead(), later = FOOD.filter((f, i) => up >= 0 && i > up && !state[f.w]), pool = later.length ? later : left().filter(f => f !== FOOD[at] && f !== FOOD[up]);
   const f = pool[Math.floor(Math.random() * pool.length)]; if (!f || !rule(f)) return '';
-  const who = FRIENDS[friend++ % 3]; return `${who} said anything but ${low(f)}. ${ROAST[f.w].replace('WHO', who)}`;
+  return `anything but ${low(f)}`;
 }
 function fly(dir) {
   if (busy || over) return;
   busy = true; const f = FOOD[at], tapped = !dx; dx = 0;
   if (dir < 0) { rule(f); if (touched) mine.push(f); } else state[f.w] = 'kept';
   const other = turn ? '' : friendRules(), el = [...$('words').children].find(e => e.textContent.replace('?', '') === f.w); if (el) el.className = state[f.w];
-  other ? say(other, true) : say(`${dir < 0 ? `Anything but ${low(f)}.` : `${f.w} stays in.`} ${left().length} left.`);
+  if (turn) say(`${dir < 0 ? `Anything but ${low(f)}.` : `${f.w} stays in.`} ${left().length} left.`);
+  else {
+    const [a, b, c] = [0, 1, 2].map(i => FRIENDS[(friend + i) % 3]); friend++;
+    chat([['', dir < 0 ? `anything but ${low(f)}` : `down for ${{ Expensive: 'expensive', 'Far away': 'a drive' }[f.w] || low(f)}`], ...(dir < 0 ? [[a, REPLY[f.w]], [b, REACT[(friend * 5 + at) % REACT.length]]] : []), ...(other ? [[c, other]] : [])]);
+  }
   peek(left().length <= FINAL || ahead() < 0);
   card.classList.add('out'); card.classList.toggle('tap', tapped); (dir < 0 ? $('nah') : $('yum')).style.opacity = 1;
   card.style.transform = `translate3d(${dir * (innerWidth * .6 + 220)}px,0,0) rotate(${dir * 22}deg)`; under.style.transform = 'rotate(-4deg) scale(1)';
