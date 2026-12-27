@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Dinner, decided by what nobody wants. Join the waiting list."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pHBKRJEmKlXlLet3gAY23BjotkgtzcHorp23mYne5Ks='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gusRaRwUL5Rhfw4MLoKLCkedqMTrz1smD81V7FYAObw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -174,7 +174,7 @@ footer{background:var(--red);color:var(--cream);padding-block:0 36px;font-size:1
 
 <style>
 dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius:40px;width:min(440px,calc(100vw - 32px));overflow:visible}
-dialog::backdrop{background:rgba(75,10,19,.72)}.pop{position:relative;padding:36px 28px 30px}.pop h2{font-size:38px;padding-right:44px}.pop form,.pop .done{margin-top:22px;max-width:none}
+@media(max-width:560px){dialog{margin-top:max(20px,7vh)}}/* leaves room for the phone keyboard */dialog::backdrop{background:rgba(75,10,19,.72)}.pop{position:relative;padding:36px 28px 30px}.pop h2{font-size:38px;padding-right:44px}.pop form,.pop .done{margin-top:22px;max-width:none}
 .x-out{position:absolute;top:22px;right:20px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);display:grid;place-items:center}.x-out svg{width:20px;height:20px}
 </style>
 <dialog id="pop" aria-labelledby="pop-title">
@@ -289,6 +289,7 @@ function signUp() {
 }
 $('open').onclick = e => { if (!pop.showModal) return; e.preventDefault(); signUp(); };
 $('shut').onclick = () => pop.close();
+pop.addEventListener('close', () => { setTimeout(() => { if (over && document.activeElement !== $('open')) $('row').querySelector('button')?.focus({ preventScroll: true }); }); });
 pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
 // Every button grows 5% when pressed.
 document.addEventListener('pointerdown', e => {
@@ -332,7 +333,7 @@ function fly(dir) {
 no.onclick = () => { touched = true; fly(-1); }; yes.onclick = () => { touched = true; fly(1); };
 card.addEventListener('pointerdown', e => { touched = true; if (busy || over) return; startX = e.clientX; dx = 0; speed = 0; lastT = e.timeStamp; card.classList.add('drag'); card.setPointerCapture(e.pointerId); });
 card.addEventListener('pointermove', e => { if (startX === null) return; const was = dx; dx = e.clientX - startX; speed = .6 * speed + .4 * (dx - was) / Math.max(1, e.timeStamp - lastT); lastT = e.timeStamp; place(dx); });
-const drop = e => { if (startX === null) return; startX = null; card.classList.remove('drag'); if (e.type === 'pointerup' && (Math.abs(dx) > 90 || (Math.abs(dx) > 25 && Math.abs(speed) > .5 && speed * dx > 0))) fly(Math.sign(dx)); else { dx = 0; place(0); } };
+const drop = e => { if (startX === null) return; startX = null; card.classList.remove('drag'); if (e.type === 'pointerup' && (Math.abs(dx) > 90 || (Math.abs(dx) > 25 && e.timeStamp - lastT < 80 && Math.abs(speed) > .5 && speed * dx > 0))) fly(Math.sign(dx)); else { dx = 0; place(0); } };
 card.addEventListener('pointerup', drop); card.addEventListener('pointercancel', drop);
 reset();
 // Plays the first swipe by itself once the card is really on screen, then hands over.
