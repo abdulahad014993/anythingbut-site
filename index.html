@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Swipe away what you won't eat, then pass it on."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UOkAMxGxnC0WVYYTAQ/oCgFFglSmWs08YoFILhDUh0M='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MeD1iPxz6RsN+ynwK5Yen//oFgFtKKtEMPe7TDq/tcw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -75,7 +75,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .pic[hidden]{display:none!important}.stack:has(.many){height:auto!important;touch-action:auto}.many{position:relative;inset:auto;margin:0 18px;cursor:default}.many .info{padding-top:26px}.stack:has(.many) .back{bottom:0}.many .shops{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.many .shops button{flex:1 0 auto;width:auto;margin:0;justify-content:center;padding:11px 16px}.many .shops button::after,.many .shops small{display:none}
 .turn .stack{height:clamp(330px,calc(100svh - 330px),470px)}.turn .stack:has(.vote){height:auto}.turn .front.vote{position:relative;inset:auto;margin:0 18px}.turn .stack:has(.vote) .back{bottom:0}.turn .vote .pic{min-height:110px}@media(max-height:700px){.turn .vote .pic{min-height:70px}}
 .info p{font:500 16px/1.35 var(--shop);margin-top:6px}
-@media(max-width:400px){nav{font-size:19px;white-space:nowrap}nav a{font-size:15px;padding:9px 14px}.logo{width:40px;height:40px}.shops>*{flex-wrap:wrap;column-gap:10px;row-gap:0}.vote .shops button{padding:8px 16px}.vote .shops button::after{display:none}.row{gap:12px}.row button.wide{padding:0 20px}}
+@media(max-width:360px) and (max-height:780px){body:not(.turn) .front.vote .info{padding-top:12px}body:not(.turn) .vote .shops button{margin-top:4px;padding:5px 14px;font-size:15px}}@media(max-width:400px){nav{font-size:19px;white-space:nowrap}nav a{font-size:15px;padding:9px 14px}.logo{width:40px;height:40px}.shops>*{flex-wrap:wrap;column-gap:10px;row-gap:0}.vote .shops button{padding:8px 16px}.vote .shops button::after{display:none}.row{gap:12px}.row button.wide{padding:0 20px}}
 </style>
 <header id="top">
   <div class="w">
@@ -157,7 +157,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
     <div><h2>There's always one picky friend.</h2><p class="big">If someone rules out three things, the group can vote to take away their veto. They can still chat, suggest a place and vote.</p></div>
     <div class="chat" role="img" aria-label="Example chat: Maya asks where everyone is eating. Sam rules out sushi, Thai and pizza, then goes quiet. Butler, the bot, says it is picking for Sam and Sam is getting a salad. The group is asked whether to remove Sam's veto.">
       <p><small>Maya</small>where we eating?</p><p><small>Sam</small>anything but sushi. or thai. or pizza</p><p class="me">sam??</p>
-      <p class="bot"><svg><use href="#butler"/></svg><span><small>Butler</small>Sam has been silent for 5 minutes. We're picking for Sam. Sam is getting a salad.</span></p>
+      <p class="bot"><svg><use href="#butler"/></svg><span><small>Butler &middot; bot</small>Sam has been silent for 5 minutes. We're picking for Sam. Sam is getting a salad.</span></p>
       <p><small>Dev</small>im DEAD</p>
       <p class="vote">Sam has ruled out 3 things. Remove their veto?<span><b>Remove it</b><b>Let them be</b></span></p>
     </div>
@@ -293,7 +293,7 @@ const FOOD = [
 ].map(([w, ...shops]) => ({ w, shops: shops.map(x => x.split('|')) }));
 // The pretend group chat. You say no to a food and Butler, the bot, answers. The joke is on you, never the food.
 const REPLY = {
-  Sushi: "you own the nice chopsticks. they're decor", Burgers: "you're still gonna steal my fries", Pizza: 'who hurt you?', Expensive: 'you still owe me $11', Tacos: "you're turning down free chips. are you ok",
+  Sushi: "you own the nice chopsticks. they're decor", Burgers: "you're still gonna steal everyone's fries", Pizza: 'who hurt you?', Expensive: 'you still owe Maya $11', Tacos: "you're turning down free chips. are you ok",
   Thai: 'you said "thai hot" once. once.', Wings: "you wore white, didn't you", Indian: "you just don't wanna share the naan", Ramen: "you'd take pics til it's cold anyway", BBQ: "you've never smoked meat",
   Pasta: '"i\'ll just make it at home." you own one pot', 'Fast food': 'we can see the bag in your car', Seafood: 'you live in FLORIDA', Korean: 'nine k-dramas deep and still no', Brunch: "so you'd have to be awake", 'Far away': 'you\'ve been "5 minutes away" since 2022'
 };
@@ -310,7 +310,7 @@ function chat(lines, gap = 420, then) {
   say(''); const box = $('news');
   const next = () => {
     const l = lines.shift(); if (!l) return then?.();
-    const [who, text] = l, e = document.createElement('span'), b = document.createElement('b'); e.className = who === 'Butler' ? 'bot' : who ? 'them' : 'you'; b.textContent = who || 'You'; if (!who) b.className = 'sr'; if (who === 'Butler') { const t = document.createElement('span'); t.className = 'in'; t.append(b, ' ', text); e.innerHTML = '<svg aria-hidden="true"><use href="#butler"/></svg>'; e.append(t); } else e.append(b, ' ', text); box.append(e);
+    const [who, text] = l, e = document.createElement('span'), b = document.createElement('b'); e.className = who === 'Butler' ? 'bot' : who ? 'them' : 'you'; b.textContent = who === 'Butler' ? 'Butler · bot' : who || 'You'; if (!who) b.className = 'sr'; if (who === 'Butler') { const t = document.createElement('span'); t.className = 'in'; t.append(b, ' ', text); e.innerHTML = '<svg aria-hidden="true"><use href="#butler"/></svg>'; e.append(t); } else e.append(b, ' ', text); box.append(e);
     if (!calm) e.animate([{ transform: 'translateY(10px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'ease-out' });
     chatting = setTimeout(next, gap);
   };
@@ -392,7 +392,7 @@ document.addEventListener('pointerdown', e => {
 function finish() {
   if (turn) $('from').textContent = 'Down to four. You pick for everyone.';
   // Leaves the last bit of the chat up long enough to read.
-  choose(turn ? 'Final four' : 'Final four. Tap one.', turn ? 'Tap the one you want.' : '');
+  choose(turn ? 'Final four' : 'Tap one of four', turn ? 'Tap the one you want.' : '');
   if (turn) buttons(sender('Let someone else pick', 'pass_on', () => "We're down to four. You pick:", link));
 }
 // Lists what's left as choices. A real group settles on a food, never on one of our made-up restaurants.
