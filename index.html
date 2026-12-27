@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Dinner, decided by what nobody wants. Join the waiting list."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u3Br/MjxK0Thg0TTTABQ3gQlaorhEVTHugkwN/fQF0o='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u1HdmoZsGvqnwRZQNJwSnxDXcppEJGKY6j/Ozxxn8p4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -199,7 +199,7 @@ for (const form of forms) {
       }, mine = panel();
       form.replaceWith(mine); for (const f of forms) if (f !== form) f.replaceWith(panel());
       document.querySelector('.row .main')?.remove(); mine.focus();
-    } catch (e) { btn.disabled = false; btn.textContent = 'Join the waiting list'; bad(e === 'busy' ? 'Too many people are signing up right now. Try again in an hour.' : "That didn't save. Check your connection and try again."); }
+    } catch (e) { btn.disabled = false; btn.textContent = 'Join the waiting list'; bad(e === 'busy' ? 'Too many people are signing up right now. Try again in an hour.' : typeof e === 'number' ? "That didn't save. It's our fault, not yours. Try again in a minute." : "That didn't save. Check your connection and try again."); }
   });
 }
 const hot = window.claude?.hot;
