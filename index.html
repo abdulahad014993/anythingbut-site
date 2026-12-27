@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Swipe away what you won't eat, then pass it on."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I2tchZ+bGY9GEmlNirNJudsHD29F5QYLUFBbc0BtDNg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b93TqnYti7Yu+VuwnQUcLKQLctC9g/V2qPD1o2h1RV4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -65,7 +65,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 @media(max-height:780px){.pic{min-height:0}.pic svg{height:min(176px,100%)}.front:not(.vote) .shops>:nth-child(2){display:none}body:not(.turn) .front.vote .pic{display:none}body:not(.turn) .front.vote .info{padding-top:22px}}
 .vote .shops button.mine{background:var(--red);color:var(--cream)}.vote .shops button.mine::after{background:var(--cream)}.shops button[aria-disabled]{cursor:default}
 .tiny{margin-top:8px}.tiny{font-size:14px;text-align:center}
-@media(min-width:940px){.hero{grid-template-columns:1.25fr .75fr;padding-block:16px 88px}h1{font-size:clamp(56px,min(9.4vw,9.9vh),124px)}.sub{margin-top:16px}form,.done{margin-top:18px}}
+@media(min-width:940px){.hero{grid-template-columns:1.25fr .75fr;padding-block:16px 88px}h1{font-size:clamp(56px,min(9.4vw,9.3vh),124px)}.sub{margin-top:16px}form,.done{margin-top:18px}}
 @media(max-width:939px){h1{font-size:clamp(54px,16vw,120px)}.hero{gap:28px;padding-block:8px 64px}nav{padding-block:14px}}
 .strikes{display:none;justify-content:center;flex-wrap:wrap;gap:2px 16px;font-size:18px;font-weight:600;margin-bottom:12px;min-height:27px}.strikes s{text-decoration:none;position:relative}.strikes s::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;border-radius:3px;background:var(--pink);transform:rotate(-3deg)}@media(max-width:939px){.strikes{display:flex}}
 .vote .shops button{background:var(--pink);border:0;border-radius:22px;padding:11px 18px;margin-top:6px;align-items:center}.vote .shops button:hover{background:#FFB0B3;color:var(--ink)}.vote .shops button::after{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--red);order:3}.vote .shops small{margin-left:auto}.vote .info{padding-inline:16px}.vote .shops button{min-height:44px}.vote .pic{min-height:70px}.vote .info>b{padding-inline:8px}
@@ -391,7 +391,7 @@ document.addEventListener('pointerdown', e => {
 function finish() {
   if (turn) $('from').textContent = 'Down to four. You pick for everyone.';
   // Leaves the last bit of the chat up long enough to read.
-  choose('Final four', turn ? 'Tap the one you want.' : '');
+  choose(turn ? 'Final four' : 'Final four. Tap one.', turn ? 'Tap the one you want.' : '');
   if (turn) buttons(sender('Let someone else pick', 'pass_on', () => "We're down to four. You pick:", link));
 }
 // Lists what's left as choices. A real group settles on a food, never on one of our made-up restaurants.
