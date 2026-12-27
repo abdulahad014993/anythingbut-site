@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Swipe away what you won't eat. See what's left."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dfFOygZ7UAYYS9ilImlDbIpvLYoA5jlydG+Zhwm8Kso='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4jPszzNHOvCHhoPVVgjzj+SMG0G+EeYpH5dNvbUHbD4='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -35,14 +35,14 @@ h1 s{text-decoration:none;position:relative;display:table}
 h1 s::after,.x::after{content:"";position:absolute;left:-.1em;right:-.1em;top:52%;height:.13em;border-radius:1em;background:var(--pink);transform:rotate(-3deg) scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 h1 s.gone::after{transform:rotate(-3deg)}h1 s.kept{color:var(--pink)}#words.roll{animation:roll .35s ease-out}@keyframes roll{from{transform:translateY(1.02em)}}#words{display:block}
 .sub{font-size:clamp(19px,2vw,23px);margin-top:22px;max-width:27em}
-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:500px}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:500px}.hero form .msg{width:max-content;max-width:100%}
 form input[type=email]{flex:1 1 220px;height:58px;border:0;border-radius:29px;padding:0 24px;background:var(--cream);color:var(--ink)}
 form input::placeholder{color:#8F4A53}
 form button{height:58px;border:0;border-radius:29px;padding:0 28px;background:var(--ink);color:var(--cream);font-weight:600;flex:1 0 auto}
 form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .msg{flex-basis:100%;font-size:16px}
 .err{order:-1;flex-basis:100%;background:var(--cream);color:var(--deep);border-radius:20px;padding:12px 22px;font-size:17px;font-weight:600}.err:empty{display:none}
-.done{background:var(--cream);color:var(--ink);border-radius:32px;padding:22px 28px;margin-top:26px;max-width:500px;text-align:left;outline-offset:3px}.done b{display:block;font-size:30px;line-height:1.15;color:var(--red)}.done span{overflow-wrap:anywhere;display:block}.done button{margin-top:16px;min-height:52px;border:0;border-radius:26px;padding:10px 26px;background:var(--red);color:var(--cream);font-weight:600}.done button:hover{background:var(--deep)}.copied{font-size:16px;margin-top:10px}.copied:empty{display:none}.ask{margin-top:18px;border-top:2px solid var(--pink);padding-top:14px;font-size:16px}.done .ask button{margin:10px 8px 0 0;min-height:44px;padding:8px 18px;font-size:16px;background:var(--pink);color:var(--ink)}.done .ask button:hover{background:#FFB0B3}.join .done{margin-inline:auto}
+.done{background:var(--cream);color:var(--ink);border-radius:32px;padding:22px 28px;margin-top:26px;max-width:500px;text-align:left;outline-offset:3px}.done b{display:block;font-size:30px;line-height:1.15;color:var(--red)}.done span{overflow-wrap:anywhere;display:block}.done button{margin-top:16px;min-height:52px;border:0;border-radius:26px;padding:10px 26px;background:var(--red);color:var(--cream);font-weight:600}.done button:hover{background:var(--deep)}.copied{font-size:16px;margin-top:10px}.copied:empty{display:none}.ask{margin-top:18px;border-top:2px solid var(--pink);padding-top:14px;font-size:16px}.done .ask button{margin:10px 6px 0 0;min-height:44px;padding:8px 14px;font-size:16px;background:var(--pink);color:var(--ink)}.done .ask button:hover{background:#FFB0B3}.join .done{margin-inline:auto}
 .game{justify-self:center;width:min(100%,390px)}
 .stack{position:relative;height:470px;touch-action:pan-y}
 .card{position:absolute;inset:0 18px 12px;border-radius:44px;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -55,7 +55,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .shops{margin-top:6px;font-family:var(--shop);display:grid}
 .shops>*{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border:0;border-top:1px solid #F1DCD2;background:none;color:var(--ink);font:700 16px/1.3 var(--shop);text-align:left;width:100%}
 .shops small{font-size:14px;font-weight:500;white-space:nowrap}.shops button{padding:11px 0}.shops button:hover{color:var(--red)}
-.stamp{position:absolute;top:44px;font-size:32px;font-weight:700;line-height:1;padding:12px 18px;border-radius:20px;background:var(--red);color:var(--cream);opacity:0;transition:opacity .12s}
+.stamp{pointer-events:none;position:absolute;top:44px;font-size:32px;font-weight:700;line-height:1;padding:12px 18px;border-radius:20px;background:var(--red);color:var(--cream);opacity:0;transition:opacity .12s}
 .stamp.l{right:30px;transform:rotate(9deg)}.stamp.r{left:30px;transform:rotate(-9deg);background:var(--cream);color:var(--red)}
 .row{display:flex;justify-content:center;gap:26px;margin-top:14px;min-height:76px}
 .row button{width:76px;height:76px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--cream);transition:transform .15s}
@@ -70,7 +70,8 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .row:has(.main){flex-wrap:wrap;gap:10px}.row .main:not(:only-child){flex:1 0 100%}.row button.wide{flex:1 0 auto}
 .from{font-size:24px;line-height:1.2;font-weight:600;text-align:center;text-wrap:balance;margin-bottom:18px}.turn .strikes{display:none}@media(max-width:939px){.turn .game{order:-1}}
 .pic[hidden]{display:none!important}.stack:has(.many){height:auto!important;touch-action:auto}.many{position:relative;inset:auto;margin:0 18px;cursor:default}.many .info{padding-top:26px}.stack:has(.many) .back{bottom:0}.many .shops{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.many .shops button{flex:1 0 auto;width:auto;margin:0;justify-content:center;padding:11px 16px}.many .shops button::after,.many .shops small{display:none}
-.turn .stack{height:clamp(330px,calc(100svh - 330px),470px)}.info p{font:500 16px/1.35 var(--shop);margin-top:6px}
+.turn .stack{height:clamp(330px,calc(100svh - 330px),470px)}.turn .stack:has(.vote){height:auto}.turn .front.vote{position:relative;inset:auto;margin:0 18px}.turn .stack:has(.vote) .back{bottom:0}.turn .vote .pic{min-height:110px}@media(max-height:700px){.turn .vote .pic{min-height:70px}}
+.info p{font:500 16px/1.35 var(--shop);margin-top:6px}
 @media(max-width:400px){nav{font-size:19px;white-space:nowrap}nav a{font-size:15px;padding:9px 14px}.logo{width:40px;height:40px}.shops>*{flex-wrap:wrap;column-gap:10px;row-gap:0}.vote .shops button{padding:8px 16px}.vote .shops button::after{display:none}.row{gap:12px}.row button.wide{padding:0 20px}}
 </style>
 <header id="top">
@@ -84,7 +85,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
           <input type="email" id="email1" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
           <button>Join the waiting list</button>
           <p class="err" role="alert"></p>
-          <p class="msg">About one short email a week, plus the download link. Unsubscribe any time.</p>
+          <p class="msg">A short email about once a week. Unsubscribe any time.</p>
         </form>
       </div>
       <div class="game" role="group" aria-label="Try it: swipe a food away">
@@ -179,7 +180,7 @@ footer a{color:inherit}footer{background:var(--red);color:var(--cream);padding-b
 <style>
 dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius:40px;width:min(440px,calc(100vw - 32px));overflow:visible}
 @media(max-width:560px){dialog{margin-top:max(20px,7vh)}}/* leaves room for the phone keyboard */dialog::backdrop{background:rgba(75,10,19,.72)}.pop{position:relative;padding:36px 28px 30px}.pop h2{font-size:38px;padding-right:44px}.pop form,.pop .done{margin-top:22px;max-width:none}
-.x-out{position:absolute;top:22px;right:20px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);display:grid;place-items:center}.x-out svg{width:20px;height:20px}
+.joined .done{margin-top:0;padding:20px 22px}.joined .done b{padding-right:48px}.joined .done button{margin-top:12px;padding:10px 18px}.joined .ask{margin-top:14px;padding-top:12px}.joined .x-out{background:var(--ink);top:14px;right:14px}.joined .pop{padding:14px}dialog .pop{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:inherit}#pop-title[hidden]{display:none}.x-out{position:absolute;top:22px;right:20px;width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);display:grid;place-items:center}.x-out svg{width:20px;height:20px}
 </style>
 <dialog id="pop" aria-labelledby="pop-title">
   <div class="pop">
@@ -189,7 +190,7 @@ dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius
       <input type="email" id="email3" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required>
       <button>Join the waiting list</button>
       <p class="err" role="alert"></p>
-      <p class="msg">About one short email a week, plus the download link. Unsubscribe any time.</p>
+      <p class="msg">A short email about once a week. Unsubscribe any time.</p>
     </form>
   </div>
 </dialog>
@@ -231,17 +232,17 @@ for (const form of forms) {
       const panel = () => {
         const box = document.createElement('div'), b = document.createElement('b'), t = document.createElement('span');
         box.className = 'done'; box.tabIndex = -1; b.textContent = "You're on the list"; t.textContent = SUPABASE_URL ? `We'll email ${email} when it's ready.` : "This is a preview, so your email wasn't saved.";
-        const share = document.createElement('button'), note = document.createElement('p'); share.type = 'button'; share.textContent = 'Send this to your pickiest friend'; note.className = 'copied'; note.setAttribute('role', 'status');
+        const share = document.createElement('button'), note = document.createElement('p'); share.type = 'button'; share.textContent = 'Send it to your pickiest friend'; note.className = 'copied'; note.setAttribute('role', 'status');
         const tell = t => { note.textContent = t; note.scrollIntoView({ block: 'nearest' }); };
         share.onclick = async () => { if (await send(share, tell, 'Where are we eating? Anything but sushi.', 'https://anythingbut.live/')) count('share_list'); };
         const ask = document.createElement('div'), q = document.createElement('p'); ask.className = 'ask'; q.textContent = 'What school? Totals only, not tied to your email.'; ask.append(q);
         for (const [label, e] of [['USF', 'school_usf'], ['Another school', 'school_other'], ['Not in school', 'school_none']]) {
           const c = document.createElement('button'); c.type = 'button'; c.textContent = label; ask.append(c);
-          c.onclick = () => { count(e); for (const a of document.querySelectorAll('.ask')) { a.textContent = 'Thanks, noted.'; } };
+          c.onclick = () => { count(e); for (const a of document.querySelectorAll('.ask')) { a.textContent = 'Thanks, noted.'; } mine.focus(); };
         }
         box.append(b, t, share, note, ask); return box;
       }, mine = panel();
-      form.replaceWith(mine); for (const f of forms) if (f !== form) f.replaceWith(panel());
+      form.replaceWith(mine); $('pop-title').hidden = true; pop.classList.add('joined'); for (const f of forms) if (f !== form) f.replaceWith(panel());
       document.querySelector('.row .main')?.remove(); mine.focus();
     } catch (e) { btn.disabled = false; btn.textContent = 'Join the waiting list'; bad(e === 'busy' ? 'Too many people are signing up right now. Try again in an hour.' : typeof e === 'number' ? "That didn't save. It's our fault, not yours. Try again in a minute." : "That didn't save. Check your connection and try again."); }
   });
@@ -358,7 +359,7 @@ document.addEventListener('pointerdown', e => {
 function finish() {
   if (turn) $('from').textContent = 'Down to four. You pick for everyone.';
   choose('Final four', turn ? 'Tap the one you want.' : 'Four left, so your group votes. Tap the one you want.');
-  if (turn) buttons(sender("Someone hasn't gone? Pass it on", 'pass_on', invite, link));
+  if (turn) buttons(sender('Let someone else pick', 'pass_on', () => "We're down to four. You pick:", link));
 }
 // Lists what's left as choices. A real group settles on a food, never on one of our made-up restaurants.
 function choose(title, hint) {
