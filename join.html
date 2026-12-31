@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You're invited to Anything But</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#E5000F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n7ljrQ5unn9LCtkkvLYkvyCb3ilGYH0npKGC+cvfmiY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#E5000F;color:#FFFBEF;font:500 20px/1.5 Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
+main{max-width:480px;width:100%}img{width:64px;height:64px;border-radius:15px;border:2px solid #FFFBEF}h1{font-size:clamp(40px,11vw,60px);line-height:1.05;margin:22px 0 14px;text-wrap:balance}p{margin:0}
+ol{text-align:left;margin:22px 0 0;padding:18px 18px 18px 44px;background:#B0000B;border-radius:22px}li{margin:6px 0}
+button{font:inherit;font-weight:600;min-height:58px;border:0;border-radius:29px;padding:0 32px;cursor:pointer;margin-top:22px;width:100%;background:#FFFBEF;color:#B0000B;transition:transform .12s}button:active{transform:scale(1.05)}
+a{color:inherit}:focus-visible{outline:4px solid #4B0A13;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<main><a href="/"><img src="apple-touch-icon.png" alt="Anything But"></a><h1 id="h">You're invited</h1><p id="p" role="status">A friend wants you in on dinner.</p>
+<ol id="o"><li>Open Anything But on your iPhone.</li><li>Tap <b>I Have an Invite</b>.</li><li>Paste this link, or type the six-digit code your friend can show you.</li></ol>
+<button id="c">Copy My Invite Link</button></main>
+<script>
+{
+// The invite is the part after the #. It stays in this browser: nothing here sends it anywhere.
+const $ = id => document.getElementById(id), ok = /^[0-9a-z]{20,80}$/i.test(location.hash.slice(1));
+if (!ok) { $('h').textContent = "That link isn't complete"; $('p').textContent = 'Ask your friend to send the invite again, or to show you the six-digit code.'; $('c').remove(); }
+else $('c').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $('c').textContent = 'Copied'; $('p').textContent = 'Copied. Now open the app and paste it.'; }
+  catch { $('p').textContent = 'Copy the address of this page from the bar at the top.'; }
+};
+}
+</script>
+</body>
+</html>
