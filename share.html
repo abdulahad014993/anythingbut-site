@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Send Anything But to your friends</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#E5000F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4LxGxULpI1MurVLEp1iMSqhB/4jVVS+w0DZ96obmprc='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#E5000F;color:#FFFBEF;font:500 20px/1.5 Fredoka,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;text-align:center}
+main{max-width:480px;width:100%}img{width:64px;height:64px;border-radius:15px;border:2px solid #FFFBEF}h1{font-size:clamp(40px,11vw,60px);line-height:1.05;margin:22px 0 14px;text-wrap:balance}p{margin:0}
+button{font:inherit;font-weight:600;min-height:58px;border:0;border-radius:29px;padding:0 32px;cursor:pointer;margin-top:14px;width:100%;transition:transform .12s}button:active{transform:scale(1.05)}
+#s{background:#FFFBEF;color:#B0000B;margin-top:26px}#c{background:#4B0A13;color:#FFFBEF}
+.l{margin-top:22px;padding:14px;border:2px dashed #FFC4C6;border-radius:18px;font-weight:700;font-size:24px;user-select:all;-webkit-user-select:all}
+a{color:inherit}:focus-visible{outline:4px solid #4B0A13;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<main><a href="/"><img src="apple-touch-icon.png" alt="Anything But"></a><h1>Bring your friends</h1><p id="p" role="status">It only works if your group chat is on it too.</p><button id="s">Send It to Your Friends</button><button id="c">Copy the Link</button><div class="l">anythingbut.live</div></main>
+<script>
+{
+// Opens the phone's own share sheet with the plain address, so friends get the real link and its preview.
+const URL_ = 'https://anythingbut.live', TEXT = "Where are we eating? Swipe away what you won't eat.", $ = id => document.getElementById(id);
+const copy = async () => {
+  try { await navigator.clipboard.writeText(URL_); $('p').textContent = 'Copied. Paste it in the group chat.'; $('c').textContent = 'Copied'; }
+  catch { $('p').textContent = 'Hold the address below to copy it.'; }
+};
+if (!navigator.share) $('s').remove();
+else $('s').onclick = async () => {
+  try { await navigator.share({ title: 'Anything But', text: TEXT, url: URL_ }); $('p').textContent = 'Sent. Butler approves, for once.'; }
+  catch (e) { if (e && e.name !== 'AbortError') copy(); }
+};
+$('c').onclick = copy;
+}
+</script>
+</body>
+</html>
