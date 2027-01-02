@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#E5000F">
 <meta property="og:title" content="Anything But"><meta property="og:description" content="Swipe away what you won't eat, then pass it on."><meta property="og:url" content="https://anythingbut.live/"><meta property="og:image" content="https://anythingbut.live/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anythingbut.live/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MeD1iPxz6RsN+ynwK5Yen//oFgFtKKtEMPe7TDq/tcw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iqLNj2XINveVNAdJjYEmZTQPsGQdMZ6EE4vjvaewjTQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://mcshcdvickpsixpudplr.supabase.co; base-uri 'none'; form-action 'none'">
 <style>
 @font-face{font-family:Fredoka;font-weight:300 700;font-display:swap;src:url(fredoka.woff2) format('woff2')}
 @font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dm-sans.woff2) format('woff2')}
@@ -50,8 +50,9 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .front{background:var(--cream);color:var(--ink);cursor:grab;display:flex;flex-direction:column;will-change:transform;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
 .front.drag{transition:none;cursor:grabbing}.front.out{transition:transform .34s cubic-bezier(.35,.2,.7,.9)}.front.out.tap{transition:transform .46s cubic-bezier(.55,0,.7,.7)}#card{box-shadow:0 8px 28px rgba(75,10,19,.2)}.next{transform:rotate(-4deg) scale(.92);transition:transform .34s ease-out}.next[hidden]{display:none}
 .stack:has(.drag) .next{transition:none}
-.pic{flex:1;display:grid;place-items:center;background:var(--pink);margin:14px 14px 0;border-radius:32px}.pic svg{width:176px;height:176px;max-width:100%}.vote .pic{display:flex;justify-content:center;align-items:center;gap:10px;padding:0 10px}.vote .pic svg{width:52px;height:52px}
+.pic{flex:1;display:grid;place-items:center;background:var(--pink);margin:14px 14px 0;border-radius:32px}.pic{overflow:hidden;min-height:0}.pic img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;pointer-events:none}.vote .pic{display:flex;justify-content:center;align-items:center;gap:10px;padding:0 10px}.vote .pic img{width:auto;flex:1;height:70px;border-radius:18px;min-width:0}
 .info{padding:12px 24px 20px}.info b{display:block;font-size:36px;font-weight:700;line-height:1.1;color:var(--red)}
+.front:not(.vote):not(.many){background:var(--ink)}.front:not(.vote):not(.many) .pic{position:absolute;inset:0;margin:0;border-radius:0}.front:not(.vote):not(.many) .info{position:absolute;left:0;right:0;bottom:0;padding:84px 24px 18px;background:linear-gradient(180deg,rgba(75,10,19,0),rgba(75,10,19,.93) 58%);color:var(--cream)}.front:not(.vote):not(.many) .info b{color:var(--cream);font-size:46px;letter-spacing:-1px}.front:not(.vote):not(.many) .shops>*{color:var(--cream);border-top-color:rgba(255,251,239,.24)}.front:not(.vote):not(.many) .shops button:hover{color:var(--pink)}
 .shops{margin-top:6px;font-family:var(--shop);display:grid}
 .shops>*{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:7px 0;border:0;border-top:1px solid #F1DCD2;background:none;color:var(--ink);font:700 16px/1.3 var(--shop);text-align:left;width:100%}
 .shops small{font-size:14px;font-weight:500;white-space:nowrap}.shops button{padding:11px 0}.shops button:hover{color:var(--red)}
@@ -62,7 +63,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .row #no{background:var(--ink)}.row button.wide{width:auto;height:58px;padding:0 30px;border-radius:29px;font-weight:600;color:var(--deep);align-self:center}
 .row svg{width:34px;height:34px}
 .sample{font-size:16px;text-align:center;margin-top:12px;min-height:1.5em}.sample:has(span){display:flex;flex-direction:column;gap:6px;text-align:left}.sample span{width:fit-content;max-width:92%;padding:6px 15px;border-radius:20px;background:var(--cream);color:var(--ink);line-height:1.3;font-weight:500}.sample .in{padding:0;max-width:none;background:none;color:inherit}.sample span b{color:var(--deep);font-weight:700}@media(max-width:360px){form button{padding:0 14px}}.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}.sky i{position:absolute;left:0;top:0;display:block}.sky svg{display:block;width:100%;height:100%;padding:4px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sample .you{position:relative;align-self:flex-end;background:var(--ink);color:var(--cream)}.sample .bot,.chat .bot{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream)}.sample .bot svg{flex:none;width:28px;height:28px;margin-left:-7px}.sample .bot b{color:var(--pink);display:block;font-size:13px;line-height:1.1}.sample{min-height:172px}.turn .sample{min-height:48px}
-@media(max-height:780px){.pic{min-height:0}.pic svg{height:min(176px,100%)}.front:not(.vote) .shops>:nth-child(2){display:none}body:not(.turn) .front.vote .pic{display:none}body:not(.turn) .front.vote .info{padding-top:22px}}
+@media(max-height:780px){.pic{min-height:0}.front:not(.vote) .shops>:nth-child(2){display:none}body:not(.turn) .front.vote .pic{display:none}body:not(.turn) .front.vote .info{padding-top:22px}}
 .vote .shops button.mine{background:var(--red);color:var(--cream)}.vote .shops button.mine::after{background:var(--cream)}.shops button[aria-disabled]{cursor:default}
 .tiny{margin-top:8px}.tiny{font-size:14px;text-align:center}
 @media(min-width:940px){.hero{grid-template-columns:1.25fr .75fr;padding-block:16px 88px}h1{font-size:clamp(56px,min(9.4vw,9.3vh),124px)}.sub{margin-top:16px}form,.done{margin-top:18px}}
@@ -94,7 +95,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
       <div class="game" role="group" aria-label="Try it: swipe a food away">
         <p class="from" id="from" hidden></p><p class="strikes" id="strikes" aria-hidden="true"></p><div class="stack"><div class="card back"></div><div class="card front next" id="next" aria-hidden="true"><div class="pic"></div><div class="info"><b></b><div class="shops"></div></div></div><div class="card front" id="card"><div class="pic" id="pic"></div><div class="info"><b id="name"></b><div class="shops" id="shops"></div></div><span class="stamp l" id="nah">Nope</span><span class="stamp r" id="yum">I'm down</span></div></div>
         <div class="row" id="row"><button id="no" aria-label="Anything but this"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC4C6" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><button id="yes" aria-label="I'm down"><svg viewBox="0 0 24 24" fill="#E5000F"><path d="M12 21C5 15.600 2 12.200 2 8.300 2 5.400 4.200 3.300 7 3.300c2 0 3.900 1.100 5 2.900 1.100-1.800 3-2.900 5-2.900 2.800 0 5 2.100 5 5 0 3.900-3 7.300-10 12.700z"/></svg></button></div>
-        <p class="sample" id="news" role="status" aria-atomic="false"></p><p class="tiny" id="tally">Example restaurants</p>
+        <p class="sample" id="news" role="status" aria-atomic="false"></p><p class="tiny" id="tally"></p>
       </div>
     </div>
   </div>
@@ -104,7 +105,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 .near{padding-block:88px}.near .w{display:grid;gap:44px;align-items:center}.near p.big,.picky p.big{font-size:21px;margin-top:20px;max-width:26em}
 .list{list-style:none;display:grid;gap:12px}
 .list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 20px 12px 12px;border-radius:30px;background:#FFE4E1}
-.list i{font-style:normal;width:64px;height:64px;border-radius:22px;background:var(--pink);display:grid;place-items:center}.list i svg{width:46px;height:46px}
+.list i{font-style:normal;width:64px;height:64px;border-radius:22px;background:var(--pink);display:grid;place-items:center}.list i{overflow:hidden}.list i img{width:100%;height:100%;object-fit:cover}
 .list b{font:700 19px/1.25 var(--shop);position:relative;display:table}.list span{font:500 15px var(--shop)}
 .list em{font-style:normal;font-size:15px;font-weight:600;text-align:right;color:var(--deep);max-width:8em;line-height:1.25}
 .list .off b,.list .off i{opacity:.62}.x::after{height:5px;left:-6px;right:-6px;background:var(--red);transform:rotate(-2deg)}
@@ -115,13 +116,13 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 </style>
 <section class="near">
   <div class="w">
-    <div><h2>Every place near you. Then just one.</h2><p class="big">Say "anything but sushi" and every sushi spot disappears, for the whole group. It works on price and distance too. When four are left, you vote.</p><p style="font-size:15px;margin-top:14px">Example restaurants</p></div>
-    <ul class="list" aria-label="Example list with sample restaurants">
-      <li class="off"><i><svg><use href="#f-sushi"/></svg></i><div><b class="x">Hana Sushi &amp; Grill</b><span>Japanese · $$ · 1.2 mi</span></div><em>Maya said no sushi</em></li>
-      <li class="off"><i><svg><use href="#f-steak"/></svg></i><div><b class="x">Bayside Steakhouse</b><span>Steak · $$$$ · 2.4 mi</span></div><em>Dev said not expensive</em></li>
-      <li class="win"><i><svg><use href="#f-tacos"/></svg></i><div><b>Taqueria El Rincón</b><span>Mexican · $ · 0.9 mi</span></div><em>Won, 3 of 4 votes</em></li>
-      <li class="off"><i><svg><use href="#f-pizza"/></svg></i><div><b class="x">Tony's Brick Oven Pizza</b><span>Pizza · $$ · 0.4 mi</span></div><em>Sam said no pizza</em></li>
-      <li class="off"><i><svg><use href="#f-thai"/></svg></i><div><b class="x">Lotus Thai Kitchen</b><span>Thai · $$ · 2.1 mi</span></div><em>Sam said no thai</em></li>
+    <div><h2>Every place near you. Then just one.</h2><p class="big">Say "anything but sushi" and every sushi spot disappears, for the whole group. It works on price too. When four are left, you vote.</p></div>
+    <ul class="list" aria-label="How a list of places gets down to one">
+      <li class="off"><i><img src="photo-sushi.jpg" alt="" loading="lazy"></i><div><b class="x">Hana Sushi &amp; Grill</b><span>Japanese · $$ · 1.2 mi</span></div><em>Maya said no sushi</em></li>
+      <li class="off"><i><img src="photo-steak.jpg" alt="" loading="lazy"></i><div><b class="x">Bayside Steakhouse</b><span>Steak · $$$$ · 2.4 mi</span></div><em>Dev said not expensive</em></li>
+      <li class="win"><i><img src="photo-tacos.jpg" alt="" loading="lazy"></i><div><b>Taqueria El Rincón</b><span>Mexican · $ · 0.9 mi</span></div><em>Won, 3 of 4 votes</em></li>
+      <li class="off"><i><img src="photo-pizza.jpg" alt="" loading="lazy"></i><div><b class="x">Tony's Brick Oven Pizza</b><span>Pizza · $$ · 0.4 mi</span></div><em>Sam said no pizza</em></li>
+      <li class="off"><i><img src="photo-thai.jpg" alt="" loading="lazy"></i><div><b class="x">Lotus Thai Kitchen</b><span>Thai · $$ · 2.1 mi</span></div><em>Sam said no thai</em></li>
     </ul>
   </div>
 </section>
@@ -138,7 +139,7 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
     <h2>Swipe. Swipe. Eat.</h2>
     <ol class="steps">
       <li><h3>Start a plan</h3><p>Text your friends a link. Only people with your link can join, up to 20.</p></li>
-      <li><h3>Swipe left on sushi</h3><p>Or burgers, or anything expensive. One swipe rules it out for everyone.</p></li>
+      <li><h3>Swipe left on sushi</h3><p>Or burgers, or anything expensive. One swipe rules it out for everyone. You get a few.</p></li>
       <li><h3>Vote and go</h3><p>The final four go to a vote. A tie gets one more round.</p></li>
     </ol>
   </div>
@@ -154,12 +155,12 @@ form button:hover{background:#2F050B}form button[disabled]{opacity:.6}
 </style>
 <section class="picky">
   <div class="w">
-    <div><h2>There's always one picky friend.</h2><p class="big">If someone rules out three things, the group can vote to take away their veto. They can still chat, suggest a place and vote.</p></div>
-    <div class="chat" role="img" aria-label="Example chat: Maya asks where everyone is eating. Sam rules out sushi, Thai and pizza, then goes quiet. Butler, the bot, says it is picking for Sam and Sam is getting a salad. The group is asked whether to remove Sam's veto.">
+    <div><h2>There's always one picky friend.</h2><p class="big">Everyone gets a few big nos a night. Use them on sushi and Thai, and after that a no can't clear the table by itself. You can still chat, suggest a place and vote.</p></div>
+    <div class="chat" role="img" aria-label="Example chat: Maya asks where everyone is eating. Sam rules out sushi, Thai and pizza, then goes quiet. Butler, the bot, says it is picking for Sam and Sam is getting a salad. Sam is out of nos, so pizza stays.">
       <p><small>Maya</small>where we eating?</p><p><small>Sam</small>anything but sushi. or thai. or pizza</p><p class="me">sam??</p>
       <p class="bot"><svg><use href="#butler"/></svg><span><small>Butler &middot; bot</small>Sam has been silent for 5 minutes. We're picking for Sam. Sam is getting a salad.</span></p>
       <p><small>Dev</small>im DEAD</p>
-      <p class="vote">Sam has ruled out 3 things. Remove their veto?<span><b>Remove it</b><b>Let them be</b></span></p>
+      <p class="vote">Sam is out of nos. Pizza stays.</p>
     </div>
   </div>
 </section>
@@ -204,7 +205,7 @@ dialog{border:0;padding:0;background:var(--red);color:var(--cream);border-radius
 {
 // ---------- waiting list ----------
 // The publishable key is meant to be public:
-// visitors can only call join_waitlist, which adds one email, has hourly limits and never reveals the list.
+// visitors can only call the join function, which checks the address can get email, adds it, has hourly limits and never reveals the list.
 const SUPABASE_URL = 'https://mcshcdvickpsixpudplr.supabase.co', SUPABASE_KEY = 'sb_publishable_cKdnyXYpzZD9GbuBBdUbIQ_9jodqDNq';
 // Adds one to today's total for a fixed event name. Nothing about the visitor is sent, and nothing breaks if it fails.
 const count = e => { if (SUPABASE_URL && !navigator.webdriver) fetch(SUPABASE_URL + '/rest/v1/rpc/count_event', { method: 'POST', keepalive: true, headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_event: e }) }).catch(() => {}); };
@@ -236,19 +237,25 @@ async function send(btn, tell, text, link) {
 }
 let fromLink = false;
 const forms = [...document.querySelectorAll('[data-join]')];
+// Slips that are real domains or easy to miss. Made-up domains are caught by the server, which checks they can receive email.
+const TYPOS = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gnail.com': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'iclod.com': 'icloud.com', 'icloud.con': 'icloud.com', 'usf.com': 'usf.edu' };
 for (const form of forms) {
-  const input = form.elements.email, err = form.querySelector('.err'), btn = form.querySelector('button');
+  let doubted = ''; const input = form.elements.email, err = form.querySelector('.err'), btn = form.querySelector('button');
   input.addEventListener('input', () => { err.textContent = ''; });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const email = input.value.trim().toLowerCase(), bad = t => { err.textContent = t; input.focus(); };
     if (!email) return bad('Add your email first.');
     if (!/^[a-z0-9][a-z0-9._%+'-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return bad("That email doesn't look right. Check it and try again.");
+    const [name, host] = email.split('@'), fix = TYPOS[host];
+    if (fix && doubted !== email) { doubted = email; return bad(`Did you mean ${name}@${fix}? If yours is right, tap again.`); }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'Saving...';
     try {
       if (SUPABASE_URL) {
-        const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
-        if (!r.ok) throw (await r.text()).includes('slow down') ? 'busy' : r.status;
+        let r = await fetch(SUPABASE_URL + '/functions/v1/join', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) });
+        // The checking function isn't on the server yet (January 2, 2027). Until it is, sign-ups go the way they always have, so the list never breaks.
+        if (r.status === 404) r = await fetch(SUPABASE_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: email }) });
+        if (!r.ok) { const why = await r.text(); throw why.includes('slow down') ? 'busy' : /no mail|invalid email/.test(why) ? 'fake' : r.status; }
       }
       count(fromLink ? 'join_from_link' : 'join');
       const panel = () => {
@@ -272,7 +279,7 @@ const line = "we're never arguing about where to eat again", site = 'https://any
       }, mine = panel();
       form.replaceWith(mine); $('pop-title').hidden = true; pop.classList.add('joined'); for (const f of forms) if (f !== form) f.replaceWith(panel());
       document.querySelector('.row .main')?.remove(); mine.focus(); party(mine.closest('dialog') || document.body);
-    } catch (e) { btn.disabled = false; btn.textContent = 'Get early access in Tampa'; bad(e === 'busy' ? 'Too many people are signing up right now. Try again in an hour.' : typeof e === 'number' ? "That didn't save. It's our fault, not yours. Try again in a minute." : "That didn't save. Check your connection and try again."); }
+    } catch (e) { btn.disabled = false; btn.textContent = 'Get early access in Tampa'; bad(e === 'fake' ? "That address can't get email. Check the part after the @." : e === 'busy' ? 'Too many people are signing up right now. Try again in an hour.' : typeof e === 'number' ? "That didn't save. It's our fault, not yours. Try again in a minute." : "That didn't save. Check your connection and try again."); }
   });
 }
 const hot = window.claude?.hot;
@@ -280,7 +287,7 @@ hot?.snapshot?.(() => forms.map(f => f.elements.email.value));
 hot?.ready?.(d => Array.isArray(d) && d.forEach((v, i) => { if (forms[i]) forms[i].elements.email.value = v; }));
 
 // ---------- the swipe demo: each card is a word in the headline ----------
-// Example restaurants, not real listings. Only Expensive has $$$ or more, and only Far away is past 3 miles, so ruling those out always holds.
+// Made-up restaurants. Only Expensive has $$$ or more, so ruling that out always holds.
 const FOOD = [
   ['Sushi', 'Hana Sushi & Grill|$$ · 1.2 mi', 'Blue Fin Sushi Bar|$$ · 2.6 mi'], ['Burgers', "Miller's Burger Co.|$ · 0.7 mi", 'The Corner Grill|$$ · 1.9 mi'],
   ['Pizza', "Tony's Brick Oven Pizza|$$ · 0.4 mi", 'Napoli Pizzeria|$$ · 1.6 mi'], ['Expensive', 'Bayside Steakhouse|$$$$ · 2.4 mi', 'Maison Laurent|$$$$ · 2.9 mi'],
@@ -289,20 +296,20 @@ const FOOD = [
   ['Ramen', 'Kenji Ramen|$$ · 1.3 mi', 'Noodle House 88|$ · 2.2 mi'], ['BBQ', 'Smokey Joe\'s BBQ|$$ · 2.9 mi', 'Hickory Pit|$$ · 2.6 mi'],
   ['Pasta', "Lucia's Trattoria|$$ · 1.8 mi", 'Olive & Vine|$$ · 2.4 mi'], ['Fast food', 'Quick Stop Grill|$ · 0.3 mi', 'Chicken Shack|$ · 0.8 mi'],
   ['Seafood', "Captain Ray's|$$ · 1.5 mi", 'Harbor Fish House|$$ · 2.2 mi'], ['Korean', 'Seoul Garden|$$ · 2.7 mi', 'Kimchi Kitchen|$$ · 2.3 mi'],
-  ['Brunch', 'Sunrise Cafe|$ · 0.6 mi', 'The Copper Pan|$$ · 1.5 mi'], ['Far away', 'Lakeside Inn|$$ · 8.2 mi', "Grandma Jo's Diner|$ · 9.6 mi"]
+  ['Brunch', 'Sunrise Cafe|$ · 0.6 mi', 'The Copper Pan|$$ · 1.5 mi']
 ].map(([w, ...shops]) => ({ w, shops: shops.map(x => x.split('|')) }));
 // The pretend group chat. You say no to a food and Butler, the bot, answers. The joke is on you, never the food.
 const REPLY = {
   Sushi: "you own the nice chopsticks. they're decor", Burgers: "you're still gonna steal everyone's fries", Pizza: 'who hurt you?', Expensive: 'you still owe Maya $11', Tacos: "you're turning down free chips. are you ok",
   Thai: 'you said "thai hot" once. once.', Wings: "you wore white, didn't you", Indian: "you just don't wanna share the naan", Ramen: "you'd take pics til it's cold anyway", BBQ: "you've never smoked meat",
-  Pasta: '"i\'ll just make it at home." you own one pot', 'Fast food': 'we can see the bag in your car', Seafood: 'you live in FLORIDA', Korean: 'nine k-dramas deep and still no', Brunch: "so you'd have to be awake", 'Far away': 'you\'ve been "5 minutes away" since 2022'
+  Pasta: '"i\'ll just make it at home." you own one pot', 'Fast food': 'we can see the bag in your car', Seafood: 'you live in FLORIDA', Korean: 'nine k-dramas deep and still no', Brunch: "so you'd have to be awake"
 };
 const REACT = ['lmaooo', 'every time', 'bro', 'not again', 'ok fair', 'i was gonna say that', 'called it', 'here we go'];
-const art = (...f) => f.map(x => `<svg><use href="#f-${x.w.toLowerCase().replace(' ', '-')}"/></svg>`).join(''); // drawings are in scripts/food_icons.py
+const art = (...f) => f.map(x => `<img src="photo-${x.w.toLowerCase().replace(' ', '-')}.jpg" alt="" draggable="false" decoding="async">`).join(''); // where the photos came from is in brand/photos.md
 const $ = id => document.getElementById(id), card = $('card'), under = $('next'), no = $('no'), yes = $('yes'), FINAL = 4;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, plain = ['Indian', 'Thai', 'BBQ', 'Korean'];
 let at = 0, state = {}, busy = false, over = false, startX = null, dx = 0, touched = false, top = 0, friend = 0, speed = 0, lastT = 0;
-const FRIENDS = ['Maya', 'Dev', 'Sam'], small = matchMedia('(max-width: 939px)'), tally = () => { $('tally').textContent = turn ? '' : over ? 'Example restaurants' : `${left().length} left. Example restaurants.`; }, left = () => FOOD.filter(f => state[f.w] !== 'gone'), low = f => plain.includes(f.w) ? f.w : f.w.toLowerCase();
+const FRIENDS = ['Maya', 'Dev', 'Sam'], small = matchMedia('(max-width: 939px)'), tally = () => { $('tally').textContent = turn ? '' : over ? '' : `${left().length} left.`; }, left = () => FOOD.filter(f => state[f.w] !== 'gone'), low = f => plain.includes(f.w) ? f.w : f.w.toLowerCase();
 const say = t => { clearTimeout(chatting); $('news').textContent = t; tally(); };
 // Shows chat bubbles one after another. A new swipe clears the old ones.
 let chatting = 0;
@@ -321,7 +328,7 @@ let turn = false, theirs = [], mine = [];
 const list = fs => { const w = fs.map(low); return w.length > 3 ? `${w.slice(0, 2).join(', ')} and ${w.length - 2} more` : w.join(', ').replace(/, ([^,]*)$/, ' and $1'); };
 function readLink() {
   const m = /^#no=([a-p]{0,12})$/.exec(location.hash); turn = fromLink = !!m;
-  theirs = m ? [...new Set(m[1])].map(c => FOOD[c.charCodeAt(0) - 97]) : [];
+  theirs = m ? [...new Set(m[1])].map(c => FOOD[c.charCodeAt(0) - 97]).filter(Boolean) : [];
   document.body.classList.toggle('turn', turn); $('from').hidden = !turn; document.querySelector('#tally').hidden = turn;
   return turn;
 }
@@ -366,7 +373,7 @@ function peek(last) {
 }
 function buttons(...b) { $('row').replaceChildren(...b); }
 function wide(text, act, main) { const e = document.createElement('button'); e.className = 'wide' + (main ? ' main' : ''); e.textContent = text; e.onclick = act; return e; }
-const HINT = 'Swipe the card, or tap a button. 16 foods, down to four.';
+const HINT = 'Swipe the card, or tap a button. 15 foods, down to four.';
 function reset() {
   at = 0; top = 0; friend = 0; state = {}; mine = []; over = false; card.classList.remove('vote', 'many');
   for (const f of theirs) state[f.w] = 'gone';
@@ -411,7 +418,7 @@ function choose(title, hint) {
     $('name').textContent = turn ? f.w : "You're going!"; turn ? $('shops').replaceChildren() : shops([[name, info]]);
     count(turn ? 'link_done' : 'demo_done');
     const again = wide('Go again', () => { reset(); no.focus({ preventScroll: true }); });
-    if (turn) { buttons(sender('Tell the group', '', () => `It's settled: ${{ Expensive: 'somewhere expensive', 'Far away': 'somewhere far away' }[f.w] || low(f)}. Decided on Anything But.`, () => 'https://anythingbut.live/'), ...later(), again); say('Let them know.'); $('from').textContent = "It's settled."; }
+    if (turn) { buttons(sender('Tell the group', '', () => `It's settled: ${{ Expensive: 'somewhere expensive' }[f.w] || low(f)}. Decided on Anything But.`, () => 'https://anythingbut.live/'), ...later(), again); say('Let them know.'); $('from').textContent = "It's settled."; }
     else { buttons(sender('Play it with your friends', 'share_demo', invite, link), ...later(), again); say('Want this for your real group chat?'); }
     $('row').firstChild.focus({ preventScroll: true });
   };
@@ -441,7 +448,7 @@ function fly(dir) {
   if (turn) say(`${dir < 0 ? `Anything but ${low(f)}.` : `${f.w} stays in.`} ${left().length} left.`);
   else {
     const [, b, c] = [0, 1, 2].map(i => FRIENDS[(friend + i) % 3]); friend++;
-    chat([['', dir < 0 ? `anything but ${low(f)}` : `down for ${{ Expensive: 'expensive', 'Far away': 'a drive' }[f.w] || low(f)}`], ...(dir < 0 ? [['Butler', REPLY[f.w]], [b, REACT[(friend * 5 + at) % REACT.length]]] : []), ...(other ? [[c, other]] : [])]);
+    chat([['', dir < 0 ? `anything but ${low(f)}` : `down for ${{ Expensive: 'expensive' }[f.w] || low(f)}`], ...(dir < 0 ? [['Butler', REPLY[f.w]], [b, REACT[(friend * 5 + at) % REACT.length]]] : []), ...(other ? [[c, other]] : [])]);
   }
   peek(left().length <= FINAL || ahead() < 0);
   card.classList.add('out'); card.classList.toggle('tap', tapped); (dir < 0 ? $('nah') : $('yum')).style.opacity = 1;
